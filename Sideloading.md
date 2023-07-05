@@ -28,7 +28,7 @@ Mozilla also needed to have a place in their browser for Firefox OS development.
 
 *Need a video tutorial? If you're on Linux, KaiOS Technologies officially made one for their own WebIDE client KaiOSRT which can be found [here](https://www.youtube.com/watch?v=wI-HW2cLrew). Alternatively, there's also one on [BananaHackers' YouTube channel](https://www.youtube.com/watch?v=SoKD7IBTvM4).*
 
-### Turn on debugging mode
+### Turning on debugging mode
 
 1. Check whether your phone can be debugged and if there are any special notes to follow in the [Devices page on BananaHackers Wiki](https://wiki.bananahackers.net/devices).
 
@@ -49,6 +49,8 @@ Mozilla also needed to have a place in their browser for Firefox OS development.
 **If you're connecting to a Linux-based PC, you may need to go to Settings > Storage and turn on USB Storage for `udev` to properly register your phone as an USB peripheral. An icon in the status bar will appear indicating storage access via USB.**
 
 ![Demostration of the Storage page within Settings where the USB Storage option is highlighted and shown as Enabled. An icon in shape of the USB logo can be seen in the status bar](/development/webide/usb_storage.jpeg)
+
+### Setting up ADB
 
 > Now, if your operating system has a package manager, you can utilize that to quickly install and set up ADB:
 > 
@@ -76,6 +78,8 @@ Mozilla also needed to have a place in their browser for Firefox OS development.
 
 *Tip: If you've downloaded the SDK package from Android Developers' website, for quicker access next time, include the extracted ADB folder in PATH. We won't cover this here as this would be a lengthy process. This will be automatically handled if you've installed ADB via package manager.*
 
+### Setting up WebIDE
+
 8. We'll use [Waterfox Classic](https://classic.waterfox.net) for WebIDE (Firefox v59, Pale Moon <28.6.1 and command-line tools will also do the job just fine, see below). To download, head to the browser's homepage, download and install the version correspond to your OS.
 
 ![Screenshot of Waterfox Classic browser's homepage with blue download buttons for three operating systems at the middle of the page](/development/webide/waterfox_classic.png)
@@ -87,6 +91,8 @@ Mozilla also needed to have a place in their browser for Firefox OS development.
 ![Demostration of the main menu sliding out to show the Web Developer submenu, with WebIDE highlighted as the tenth option from top to bottom](/development/webide/waterfox_classic_dev.jpeg)
 
 *Tip: For quicker access to WebIDE, press its shortcut `Shift` + `F8` while you're in the browser.*
+
+### Connecting the phone to WebIDE
 
 10. Your phone's name should already appear in the right pane. Click it to connect and skip to step 12. If you don't see any, type this into the command-line window:
 ```
@@ -102,6 +108,8 @@ adb forward tcp:6000 localfilesystem:/data/local/debugger-socket
 ![Demostration of WebIDE interface with Remote Runtime pop-up shown after pressing the option in the right pane. The pop-up has 'localhost:6300' as the content of the input box, with two buttons to confirm or close.](/development/webide/localhost_6000.png)
 
 *If you're using other means to access WebIDE such as Firefox v59 or Pale Moon <28.6.1, you may now see a warning header about mismatched build date. You can safely ignore it as WebIDE was mainly designed to support Firefox OS device builds released alongside that Firefox/Pale Moon versions.*
+
+### Sideloading apps
 
 12. To sideload an app, download it and extract its ZIP content (if you see an OmniSD-packaged `application.zip` you may need to extract once more). Select Open Packaged Apps in WebIDE's left sidebar and navigate to the root of the app folder you just extracted.
 
