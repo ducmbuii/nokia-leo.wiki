@@ -92,7 +92,7 @@ Mozilla also needed to have a place in their browser for Firefox OS development.
 
 *Tip: For quicker access to WebIDE, press its shortcut `Shift` + `F8` while you're in the browser.*
 
-### Connecting the phone to WebIDE
+### Connecting phone to WebIDE
 
 10. Your phone's name should already appear in the right pane. Click it to connect and skip to step 12. If you don't see any, type this into the command-line window:
 ```
