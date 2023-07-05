@@ -2,7 +2,7 @@
 
 According to [How-To Geek](https://www.howtogeek.com/773639/what-is-sideloading-and-should-you-do-it), sideloading is 'the practice of installing software on a device without using the approved app store or software distribution channel'. You may want to do so because a cool piece of software is not available in the device's app store, either because it doesn't meet the app store's requirements, it's not available in your region, or you're a developer and looking to test your newly-made app before making it public.
 
-This is where Android Debug Bridge (ADB) and WebIDE comes in. Every piece of electronic devices has some sort of special protocols for developers and engineers to communicate and perform special functions, including sideloading apps, and KaiOS devices are not an exception. ADB and WebIDE are handy tools for engineers to decode those protocols.
+**This is where Android Debug Bridge (ADB) and WebIDE comes in.** Every piece of electronic devices has some sort of special protocols for developers and engineers to communicate and perform special functions, including sideloading apps, and KaiOS devices are not an exception. ADB and WebIDE are handy tools for engineers to decode those protocols.
 
 For those born after the 90s, ADB works in the command-line interface, which is a computer interface that only accept keyboard input, in which you type in instructions for the computer to execute ([freeCodeCamp](https://www.freecodecamp.org/news/command-line-for-beginners)). ADB is instruction-bundled so you just have to tell ADB what to do, and it'll do the rest. On the other hand, WebIDE works in graphical, which is what you usually see on phones and computers these days, and even what you're looking at right now.
 
