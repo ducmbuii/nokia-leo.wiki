@@ -183,5 +183,5 @@ cd kaiosrt
 ```
 adb forward tcp:6000 localfilesystem:/data/local/debugger-socket
 ```
-xong vào lại WebIDE, chọn mục *Remote Runtime* ở thanh bên phải, giữ nguyên `localhost:6000` và nhấn OK. Nếu vẫn không được thì cần kiểm tra lại xem có bỏ bước nào không.
-8. Chọn mục thứ 2 Open Packaged Apps ở trên cùng thanh bên trái, sau đó tìm đến thư mục app cần cài trên điện thoại. Nhấn nút tam giác *Install and Run* ở thanh trên cùng để tiến hành cài app vào máy.
+8. Vào lại WebIDE, chọn mục *Remote Runtime* ở thanh bên phải, giữ nguyên `localhost:6000` và nhấn OK. Nếu vẫn không được thì cần kiểm tra lại xem có bỏ bước nào không.
+9. Sau khi kết nối thành công, chọn mục thứ 2 Open Packaged Apps ở trên cùng thanh bên trái, sau đó tìm đến thư mục app cần cài trên điện thoại. Nhấn nút tam giác *Install and Run* ở thanh trên cùng để tiến hành cài app vào máy.
