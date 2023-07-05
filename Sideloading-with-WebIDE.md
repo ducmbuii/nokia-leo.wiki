@@ -170,3 +170,18 @@ cd kaiosrt
 * Firefox 59 (ESR 52.9): the last official Firefox version to bundle with working WebIDE and other tools for development on Firefox OS devices, before Mozilla decided to kill the project in 2016. Archives of all Firefox releases can be found on https://archive.mozilla.org.
 * Pale Moon 28.6.1 (Windows/Linux): a popular fork of Firefox with older user interface, legacy Firefox add-on support and always running in single-process mode. Archives of all releases can be found on https://www.palemoon.org/archived.shtml.
 * [Make KaiOS Install](https://github.com/jkelol111/make-kaios-install): another command-line tool to install apps using KaiOS's remote debugging protocol.
+
+# Tiếng Việt
+
+1. Kiểm tra trên [BananaHackers Wiki](https://wiki.bananahackers.net/devices) và chắc chắn rằng điện thoại có thể cài được ứng dụng từ bên ngoài.
+2. Mở Trình duyệt trên điện thoại, vào trang https://w2d.bananahackers.net. Dùng phím điều hướng để di chuyển con trỏ chuột và kích vào nút *Launch Developer menu*.
+3. Chọn *Trình gỡ lỗi > ADB và DevTools*, sau đó nối dây USB từ điện thoại vào máy tính.
+4. Trên máy tính, tải xuống [ADB](https://developer.android.com/tools/releases/platform-tools). Giải nén file vừa tải về, mở Command Prompt hoặc Terminal và trỏ đến thư mục vừa giải nén.
+5. Gõ lệnh `adb devices`. Nếu thấy `device` xuất hiện thì có thể sang bước tiếp theo, không thì kiểm tra xem có bỏ bước nào không.
+6. Tiếp tục tải xuống và cài đặt [Waterfox Classic](https://classic.waterfox.net). Sau khi cài xong, mở Waterfox Classic, chọn nút 3 gạch bên phải cùng thanh địa chỉ, sau đó chọn *Developer > WebIDE*.
+7. Nếu thấy tên điện thoại ở mục USB Devices trên cùng thanh bên phải thì kích vào để kết nối. Nếu không thì mở lại Command Prompt/Terminal gõ lệnh:
+```
+adb forward tcp:6000 localfilesystem:/data/local/debugger-socket
+```
+xong vào lại WebIDE, chọn mục *Remote Runtime* ở thanh bên phải, giữ nguyên `localhost:6000` và nhấn OK. Nếu vẫn không được thì cần kiểm tra lại xem có bỏ bước nào không.
+8. Chọn mục thứ 2 Open Packaged Apps ở trên cùng thanh bên trái, sau đó tìm đến thư mục app cần cài trên điện thoại. Nhấn nút tam giác *Install and Run* ở thanh trên cùng để tiến hành cài app vào máy.
