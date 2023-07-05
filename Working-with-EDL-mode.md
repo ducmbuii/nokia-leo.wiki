@@ -4,4 +4,6 @@ Booting into this mode, the phone's screen will turn almost black as if it has b
 
 Aleph Security has a deep-dive into exploiting EDL mode on Qualcomm-chipset devices that you can read [here](https://alephsecurity.com/2018/01/22/qualcomm-edl-1).
 
+## Booting into EDL mode
+
 ***Updating...***
