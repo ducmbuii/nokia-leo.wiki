@@ -31,3 +31,12 @@
 <p align="center">
   <img width="400" src="https://github.com/minhduc-bui1/nokia-leo/blob/docs/assets/nokia_6300_4G-emotional-Range.png?raw=true">
 </p>
+
+## Lưu ý trước khi mua
+Hiện nay có vô số điện thoại 8110 4G, 2720 Flip và 6300 4G tràn lan trong các cửa hàng điện tử và trên các nền tảng thương mại điện tử như Shopee với mức giá rẻ đến kinh ngạc. Tuy vậy, hầu hết chúng đều là hàng giả, hàng nhái, và đều không thể hoàn trả được vì thương nhân sau khi bán thường một đi không trở lại.
+
+Để phân biệt và chọn chính xác hàng thật, anh em cần để ý:
+- Giá: Điện thoại KaiOS bán mới, kể cả khi không còn được bán chính thức, thường có giá không dưới 2/3 giá bán gốc.
+- Tất cả điện thoại KaiOS của HMD/Nokia đều có hỗ trợ 4G LTE. KaiOS yêu cầu tất cả điện thoại ít nhất phải có 3G, vì 2G đang trong quá trình tắt sóng ở nhiều nơi trên thế giới ([Bộ TT&TT dự kiến tắt sóng 2G, 3G ở Việt Nam vào tháng 9/2024](https://vtv.vn/cong-nghe/trien-khai-tat-song-2g-tai-viet-nam-tu-thang-12-2023-20230915083342935.htm)).
+- Đóng gói: Hộp đóng gói của 8110 4G và 2720 Flip được thiết kế đặc biệt, một phần làm từ nhựa trong suốt để trưng bày thiết bị bên trong; trong khi hộp của 6300 4G là bìa cứng in hình minh hoạ lên mặt trước. Cần chú ý thông tin trên hộp xem có mất chữ, in mờ, lỗi đánh máy hay thiếu tính năng không.
+- Cầm trên tay đối chiếu hàng thật và hàng giả cũng sẽ thấy sự khác biệt. Theo u/cannotelaborate trên Reddit: *Hàng giả gia công rất kém, viên pin và thẻ SIM không vừa khay. Khởi động máy chỉ mất chừng chục giây, logo KaiOS hiện rất nhanh, sau đó là âm mở máy Nokia từ thời cũ. Loa rè rất khó chịu. Phím bấm vênh lên so với thiết kế máy, bấm không sướng bằng bản thật.*
