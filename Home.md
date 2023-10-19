@@ -32,6 +32,10 @@
   <img width="400" src="https://github.com/minhduc-bui1/nokia-leo/blob/docs/assets/nokia_6300_4G-emotional-Range.png?raw=true">
 </p>
 
+**Mục lục**
+- [Lưu ý trước khi mua](#lưu-ý-trước-khi-mua)
+- [Mẹo sử dụng](#mẹo-sử-dụng)
+
 ## Lưu ý trước khi mua
 Hiện nay có vô số điện thoại 8110 4G, 2720 Flip và 6300 4G tràn lan trong các cửa hàng điện tử và trên các nền tảng thương mại điện tử như Shopee với mức giá rẻ đến kinh ngạc. Tuy vậy, hầu hết chúng đều là hàng giả, hàng nhái, và đều không thể hoàn trả được vì thương nhân sau khi bán thường một đi không trở lại.
 
@@ -42,6 +46,11 @@ Hiện nay có vô số điện thoại 8110 4G, 2720 Flip và 6300 4G tràn lan
 - Cầm trên tay đối chiếu hàng thật và hàng giả sẽ thấy sự khác biệt. Theo u/cannotelaborate trên Reddit: *Hàng giả gia công rất kém, viên pin và thẻ SIM không vừa khay. Khởi động máy chỉ mất chừng chục giây, logo KaiOS hiện rất nhanh, sau đó là âm mở máy Nokia từ thời cũ. Loa rè rất khó chịu. Phím bấm vênh lên so với thiết kế máy, bấm không sướng bằng bản thật.*
 - KaiOS rất chú trọng thiết kế giao diện trải nghiệm người dùng, các bác cần kiểm tra thông tin hiện trên màn hình có căn lề chuẩn hay cách đều không. Font chữ mặc định của KaiOS là Open Sans. Ngoài ra, mỗi thiết bị KaiOS đều có cửa hàng ứng dụng KaiStore và một số dịch vụ nhất định như KaiOS Pay.
 - KaiOS không chạy các ứng dụng Java hay MRE như máy Nokia hay Sony Ericsson trước đây. Đặc biệt không có mở được Opera Mini 4.4.
-- Có thể cắm điện thoại vào một chiếc máy tính gần đó và kiểm tra xem dung lượng thiết bị có thấp hơn nhiều so với quảng cáo.
+- Có thể cắm vào một chiếc máy tính gần đó và kiểm tra xem dung lượng máy có thấp hơn nhiều so với quảng cáo.
 
 Để mua hàng chính hãng, các bác nên chạy ra các cửa hàng có uy tín như Thế Giới Di Động, FPT Shop, CellphoneS, Hoàng Hà Mobile, Viettel Store... Giá sẽ đắt hơn, nhưng đổi lại sẽ đảm bảo mua được hàng thật với chất lượng tốt nhất.
+
+## Mẹo sử dụng
+- Nhấn đồng thời * và # để chụp ảnh màn hình.
+- Để tắt quảng cáo từ app Cửa hàng, mở Cài đặt, Cá nhân hoá, Thông báo, Thông báo về Ứng dụng, Cửa hàng và tắt Cho phép Thông báo. Sau đó vào Cửa hàng, Tuỳ chọn, Cài đặt & Tài khoản, Hiển thị nội dung phong phú và chọn Không hiển thị.
+  - Để chặn toàn bộ quảng cáo trên máy, thêm `ssp.kaiads.com` vào danh sách đen của router Wi-Fi, hoặc vào file `hosts` của hệ thống. Lưu ý sẽ không cài được một số ứng dụng từ Cửa hàng như WhatsApp.
