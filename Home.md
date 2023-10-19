@@ -35,13 +35,13 @@
 ## Lưu ý trước khi mua
 Hiện nay có vô số điện thoại 8110 4G, 2720 Flip và 6300 4G tràn lan trong các cửa hàng điện tử và trên các nền tảng thương mại điện tử như Shopee với mức giá rẻ đến kinh ngạc. Tuy vậy, hầu hết chúng đều là hàng giả, hàng nhái, và đều không thể hoàn trả được vì thương nhân sau khi bán thường một đi không trở lại.
 
-Để phân biệt và chọn chính xác hàng thật, anh em cần để ý:
+Để phân biệt và chọn chính xác hàng thật, các bác cần để ý:
 - Giá: Điện thoại KaiOS bán mới, kể cả khi không còn được bán chính thức, đều có giá không dưới 2/3 giá bán chính thức.
 - Tất cả điện thoại KaiOS của HMD/Nokia đều có hỗ trợ 4G LTE. KaiOS yêu cầu điện thoại của họ tối thiểu phải có 3G, 2G đang trong quá trình tắt sóng ở nhiều nơi trên thế giới ([Bộ TT&TT dự kiến tắt sóng 2G, 3G ở Việt Nam vào tháng 9/2024](https://vtv.vn/cong-nghe/trien-khai-tat-song-2g-tai-viet-nam-tu-thang-12-2023-20230915083342935.htm)).
 - Đóng gói: Hộp đóng gói của 8110 4G và 2720 Flip được thiết kế hai ngăn, ngăn trước làm từ nhựa trong suốt để lộ thiết bị bên trong; trong khi hộp của 6300 4G là bìa cứng in hình minh hoạ lên mặt trước. Cần chú ý thông tin trên hộp xem có mất chữ, in mờ, lỗi đánh máy hay thiếu tính năng không.
-- Cầm trên tay đối chiếu hàng thật và hàng giả cũng sẽ thấy sự khác biệt. Theo u/cannotelaborate trên Reddit: *Hàng giả gia công rất kém, viên pin và thẻ SIM không vừa khay. Khởi động máy chỉ mất chừng chục giây, logo KaiOS hiện rất nhanh, sau đó là âm mở máy Nokia từ thời cũ. Loa rè rất khó chịu. Phím bấm vênh lên so với thiết kế máy, bấm không sướng bằng bản thật.*
-- KaiOS rất chú trọng thiết kế giao diện trải nghiệm người dùng, anh em cần kiểm tra thông tin hiện trên màn hình có căn lề chuẩn hay cách đều không. Font chữ mặc định của KaiOS là Open Sans. Ngoài ra, mỗi thiết bị KaiOS đều có cửa hàng ứng dụng KaiStore và một số dịch vụ nhất định như KaiOS Pay.
-- KaiOS không chạy các ứng dụng J2ME hay MRE như điện thoại Nokia hay Sony Ericsson trước đây. Đặc biệt không có mở được Opera Mini 4.4.
-- Anh em có thể cắm điện thoại vào một chiếc máy tính gần đó và kiểm tra dung lượng thiết bị có thấp hơn nhiều so với quảng cáo.
+- Cầm trên tay đối chiếu hàng thật và hàng giả sẽ thấy sự khác biệt. Theo u/cannotelaborate trên Reddit: *Hàng giả gia công rất kém, viên pin và thẻ SIM không vừa khay. Khởi động máy chỉ mất chừng chục giây, logo KaiOS hiện rất nhanh, sau đó là âm mở máy Nokia từ thời cũ. Loa rè rất khó chịu. Phím bấm vênh lên so với thiết kế máy, bấm không sướng bằng bản thật.*
+- KaiOS rất chú trọng thiết kế giao diện trải nghiệm người dùng, các bác cần kiểm tra thông tin hiện trên màn hình có căn lề chuẩn hay cách đều không. Font chữ mặc định của KaiOS là Open Sans. Ngoài ra, mỗi thiết bị KaiOS đều có cửa hàng ứng dụng KaiStore và một số dịch vụ nhất định như KaiOS Pay.
+- KaiOS không chạy các ứng dụng Java hay MRE như máy Nokia hay Sony Ericsson trước đây. Đặc biệt không có mở được Opera Mini 4.4.
+- Có thể cắm điện thoại vào một chiếc máy tính gần đó và kiểm tra xem dung lượng thiết bị có thấp hơn nhiều so với quảng cáo.
 
-Để mua hàng chính hãng, anh em nên chạy ra các cửa hàng có uy tín như Thế Giới Di Động, FPT Shop, CellphoneS, Hoàng Hà Mobile, Viettel Store... Giá sẽ đắt hơn, nhưng đổi lại anh em sẽ đảm bảo mua được hàng thật với chất lượng tốt nhất.
+Để mua hàng chính hãng, các bác nên chạy ra các cửa hàng có uy tín như Thế Giới Di Động, FPT Shop, CellphoneS, Hoàng Hà Mobile, Viettel Store... Giá sẽ đắt hơn, nhưng đổi lại sẽ đảm bảo mua được hàng thật với chất lượng tốt nhất.
