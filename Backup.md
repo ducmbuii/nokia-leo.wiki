@@ -2,21 +2,32 @@
 
 Despite having technological advancements of the last 50 years, your 6300 4G still remains prone to human errors. Detailed documentation does not shield you from incorrectly modifying your phone, which could render it unbootable or worse. [Backups] exist as a fallback to help prevent data loss or even return to the previous state in case *it* does happen.
 
-## General recommendation
+**General recommendation**
 - To export your contacts in the built-in Contacts app, go to *Contacts → Options → Settings → Export contacts*. From there, choose to either save to a CSV file on your SD card, send through Bluetooth to other devices, or upload to Web services such as Google Contacts and Outlook.
   - Third-party solutions are also available, such as [PhoneCopy in KaiStore] or D3SXX's [kaios-backup] etc.
 - On debug-enabled devices, you can sideload `certified` apps such as D3SXX's [kaios-backup] or Fiachra1993's [kaios-sms-backup] which uses Firefox OS APIs to export your text messages to JSON or CSV files.
 - Built-in Calendar app allows syncing events through Google, ActiveSync or CalDAV accounts. If you only have a small number of events, you can migrate each of those to your online calendars. strukturart's [greg] also allows syncing events with Nextcloud.
 - Each entry in the Notes app can be shared over texts, Bluetooth or email.
-- Captured photos and videos are stored under `DCIM`. Recorded voice files are stored under `audio`.
-  - To change whether to save files on phone's internal storage or SD card, go to *Settings → Storage → Default media location*.
+- Captured photos and videos are stored under `DCIM`. Recorded voice files are stored under `audio`. *To change whether to save files on phone's internal storage or SD card, go to Settings → Storage → Default media location*.
 
 ## Back up application data and system preferences
+> User data are saved in the `/data/local` folder, and more precisely are divided as follows:
+> 1. installed applications (`webapps` folder) and related permissions (`permissions.sqlite` file);
+> 2. system configurations (`config` folder);
+> 3. personal data, i.e. contacts, text messages, media saved on the internal memory (`storage` folder and related subfolders).
+
+Turn on debugging mode on your phone and connect to your computer, create a new folder, then point Command Prompt/Terminal to it and type:
 ```
 adb pull /data/local/webapps
 adb pull /data/local/permissions.sqlite
 adb pull /data/local/config
 adb pull /data/local/storage
+```
+### Restore
+Turn on debugging mode and temporary ADB root access on your phone, connect to your computer, point Command Prompt/Terminal to the folder we've created and type:
+```
+adb push local /data/
+adb reboot
 ```
 
 ## Back up system partitions
