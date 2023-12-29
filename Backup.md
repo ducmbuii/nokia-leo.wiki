@@ -11,23 +11,23 @@ Despite having technological advancements of the last 50 years, your 6300 4G sti
 - Captured photos and videos are stored under `DCIM`. Recorded voice files are stored under `audio`. *To change whether to save files on phone's internal storage or SD card, go to Settings → Storage → Default media location*.
 
 ## Back up application data and system preferences
-> User data are saved in the `/data/local` folder, and more precisely are divided as follows:
+> User data are saved in the `/data/local` folder, and more precisely divided as follows:
 > 1. installed applications (`webapps` folder) and related permissions (`permissions.sqlite` file);
 > 2. system configurations (`config` folder);
-> 3. personal data, i.e. contacts, text messages, media saved on the internal memory (`storage` folder and related subfolders).
+> 3. personal data, i.e. contacts, text messages, media saved on internal memory (`storage` folder and related subfolders).
 
-Turn on debugging mode on your phone and connect to your computer, create a new folder, then point Command Prompt/Terminal to it and type:
+To extract application data and system configurations from `/data/local/`, [[turn on debugging mode on your phone|Sideloading-and-debugging]] and connect to your computer, create a new folder on your computer named `local`, then point Command Prompt/Terminal to it and type:
 ```
 adb pull /data/local/webapps
 adb pull /data/local/permissions.sqlite
 adb pull /data/local/config
 adb pull /data/local/storage
 ```
-### Restore
-Turn on debugging mode and temporary ADB root access on your phone, connect to your computer, point Command Prompt/Terminal to the folder we've created and type:
+Grab a cup of coffee, tea, beer or whatever you like. It may take a bit of time depending on how much you're extracting.
+
+To restore: With [Wallace Toolbox] installed on your phone, open the app and press 1 to enable temporary ADB root access. [[Turn on debugging mode on your phone|Sideloading-and-debugging]], connect to your computer, point Command Prompt/Terminal to the `local` folder we've created and type:
 ```
-adb push local /data/
-adb reboot
+adb push local /data/ && adb reboot
 ```
 
 ## Back up system partitions
@@ -46,3 +46,4 @@ done;
 [kaios-backup]: https://github.com/D3SXX/kaios-backup
 [kaios-sms-backup]: https://github.com/Fiachra1993/kaios-sms-backup
 [greg]: https://github.com/strukturart/greg
+[Wallace Toolbox]: https://gitlab.com/suborg/wallace-toolbox
