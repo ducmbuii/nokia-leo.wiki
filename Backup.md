@@ -1,6 +1,6 @@
 [Murphy's Law] states, "Anything that can go wrong, will go wrong". It's a proverb from the late 1940s, and while it may not be as academically accurate and influential as [Newton's laws of motion], it's generally acknowledged in some fields as a rule of thumb. Even when you push your luck, things can wildly go south, so it's always good to prepare for the worst.
 
-Despite having technological advancements of the last 50 years, your 6300 4G still remains prone to human errors. When modifying your phone, detailed documentation does not shield you from incorrectly following any instructions, which could render the phone unbootable or worse. That's why [backups] exist as a fallback to help prevent data loss or even return to the previous state in case *it* does happen.
+Despite having technological advancements of the last 50 years, your 6300 4G still remains prone to human errors. Detailed documentation does not shield you from incorrectly modifying your phone, which could render it unbootable or worse. [Backups] exist as a fallback to help prevent data loss or even return to the previous state in case *it* does happen.
 
 While performing a system backup isn't possible on the 6300 4G, settings can be found for backing up each app:
 - Contacts: 
@@ -14,7 +14,7 @@ While performing a system backup isn't possible on the 6300 4G, settings can be 
 
 [Murphy's Law]: https://en.wikipedia.org/wiki/Murphy%27s_law
 [Newton's laws of motion]: https://www.britannica.com/science/Newtons-laws-of-motion
-[backups]: https://simple.wikipedia.org/wiki/Backup
+[Backups]: https://simple.wikipedia.org/wiki/Backup
 [PhoneCopy in KaiStore]: https://www.kaiostech.com/store/apps/?bundle_id=com.phonecopy.phonecopy
 [kaios-backup]: https://github.com/D3SXX/kaios-backup
 [kaios-sms-backup]: https://github.com/Fiachra1993/kaios-sms-backup
