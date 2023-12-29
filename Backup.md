@@ -2,13 +2,14 @@
 
 Despite having technological advancements of the last 50 years, your 6300 4G still remains prone to human errors. Detailed documentation does not shield you from incorrectly modifying your phone, which could render it unbootable or worse. [Backups] exist as a fallback to help prevent data loss or even return to the previous state in case *it* does happen.
 
-- To export your contacts in the built-in Contacts app, go to Contacts → Options → Settings → Export contacts. From there, choose to either save to a CSV file on your SD card, send through Bluetooth to other devices, or upload to Web services such as Google Contacts and Outlook.
+## General recommendation
+- To export your contacts in the built-in Contacts app, go to *Contacts → Options → Settings → Export contacts*. From there, choose to either save to a CSV file on your SD card, send through Bluetooth to other devices, or upload to Web services such as Google Contacts and Outlook.
   - Third-party solutions are also available, such as [PhoneCopy in KaiStore] or D3SXX's [kaios-backup] etc.
 - On debug-enabled devices, you can sideload `certified` apps such as D3SXX's [kaios-backup] or Fiachra1993's [kaios-sms-backup] which uses Firefox OS APIs to export your text messages to JSON or CSV files.
 - Built-in Calendar app allows syncing events through Google, ActiveSync or CalDAV accounts. If you only have a small number of events, you can migrate each of those to your online calendars. strukturart's [greg] also allows syncing events with Nextcloud.
 - Each entry in the Notes app can be shared over texts, Bluetooth or email.
 - Captured photos and videos are stored under `DCIM`. Recorded voice files are stored under `audio`.
-  - To change whether to save files on phone's internal storage or SD card, go to Settings → Storage → Default media location.
+  - To change whether to save files on phone's internal storage or SD card, go to *Settings → Storage → Default media location*.
 
 ## Back up application data and system preferences
 ```
