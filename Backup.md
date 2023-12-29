@@ -1,16 +1,31 @@
-[Murphy's Law] states, "Anything that can go wrong, will go wrong". It's a proverb from the late 1940s, and while it may not be as academically accurate and influential as [Newton's laws of motion], it's generally acknowledged in some fields as a rule of thumb. Even when you push your luck, things can wildly go south, so it's always good to prepare for the worst.
+[Murphy's Law] states, "Anything that can go wrong, will go wrong". It's a proverb from the late 1940s, and while it may not be as academically accurate and influential as [Newton's laws of motion], it's generally acknowledged in some fields as a rule of thumb. Even when you push your luck, things can unexpectedly go south, so it's always good to prepare for the worst.
 
 Despite having technological advancements of the last 50 years, your 6300 4G still remains prone to human errors. Detailed documentation does not shield you from incorrectly modifying your phone, which could render it unbootable or worse. [Backups] exist as a fallback to help prevent data loss or even return to the previous state in case *it* does happen.
 
-While performing a system backup isn't possible on the 6300 4G, settings can be found for backing up each app:
-- Contacts: 
-  - Built-in Contacts app offers options to export your contacts to a CSV file on your SD card, send through Bluetooth to other devices or upload to Web services such as Google Contacts and Outlook. To do so, go to Contacts, Options, Settings, Export contacts, choose the destination and contacts.
-  - Third-party solutions are also available, such as [PhoneCopy in KaiStore] or D3SXX's [kaios-backup]
-- Messages: On debug-enabled devices, you can sideload `certified` apps such as D3SXX's [kaios-backup] or Fiachra1993's [kaios-sms-backup] which uses Firefox OS APIs to export your SMS and MMS text messages to JSON or CSV files.
-- Events:
-  - Built-in Calendar app allows syncing events through Google, ActiveSync or CalDAV accounts. If you only have a small number of events, you can migrate each of those to your online calendars.
-  - strukturart's [greg] allows syncing events with Nextcloud as well.
-- Notes: Each entry can be shared over texts, Bluetooth or email.
+- To export your contacts in the built-in Contacts app, go to Contacts → Options → Settings → Export contacts. From there, choose to either save to a CSV file on your SD card, send through Bluetooth to other devices, or upload to Web services such as Google Contacts and Outlook.
+  - Third-party solutions are also available, such as [PhoneCopy in KaiStore] or D3SXX's [kaios-backup] etc.
+- On debug-enabled devices, you can sideload `certified` apps such as D3SXX's [kaios-backup] or Fiachra1993's [kaios-sms-backup] which uses Firefox OS APIs to export your text messages to JSON or CSV files.
+- Built-in Calendar app allows syncing events through Google, ActiveSync or CalDAV accounts. If you only have a small number of events, you can migrate each of those to your online calendars. strukturart's [greg] also allows syncing events with Nextcloud.
+- Each entry in the Notes app can be shared over texts, Bluetooth or email.
+- Captured photos and videos are stored under `DCIM`. Recorded voice files are stored under `audio`.
+  - To change whether to save files on phone's internal storage or SD card, go to Settings → Storage → Default media location.
+
+## Back up application data and system preferences
+```
+adb pull /data/local/webapps
+adb pull /data/local/permissions.sqlite
+adb pull /data/local/config
+adb pull /data/local/storage
+```
+
+## Back up system partitions
+```
+mkdir -p /sdcard/dumps
+for P in $(ls /dev/block/bootdevice/by-name/);
+do
+   busybox dd if=/dev/block/bootdevice/by-name/$P of=/sdcard/dumps/$(basename $P).img
+done;
+```
 
 [Murphy's Law]: https://en.wikipedia.org/wiki/Murphy%27s_law
 [Newton's laws of motion]: https://www.britannica.com/science/Newtons-laws-of-motion
