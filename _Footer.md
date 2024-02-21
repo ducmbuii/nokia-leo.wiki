@@ -1,1 +1,1 @@
-(*) WhatsApp's end-to-end encrypted voice calling feature, which requires [SELinux](https://lineageos.org/engineering/HowTo-SELinux) in Enforced mode (see ROOT) and necessary system files. Video calling within WhatsApp, however, are not supported, due to limited device memory for encoding videos in real time (see Known issues/WhatsApp-specific).
+ 
