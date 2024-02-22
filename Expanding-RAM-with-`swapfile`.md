@@ -1,0 +1,2 @@
+> [!WARNING]
+> Welcome to the danger zone! Before proceeding, do keep in mind that tempering your phone's system will void your warranty and potentially render it unbootable if done incorrectly. **Proceed at your own risk.** It's recommended that you [[back up|Backup]] your data and read all instructions carefully.
