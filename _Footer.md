@@ -1,0 +1,1 @@
+This documentation page is written on the courtesy of [the BananaHackers team](https://ivan-hc.github.io/bananahackers), 2018–present.
