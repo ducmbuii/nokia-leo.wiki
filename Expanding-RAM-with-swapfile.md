@@ -1,4 +1,4 @@
 > [!WARNING]
 > Welcome to the danger zone! Before proceeding, do keep in mind that tempering your phone's system will void your warranty and potentially render it unbootable if done incorrectly. **PROCEED WITH CAUTION AND AT YOUR OWN RISK.** It's recommended to [[back up|Backup]] your data first.
 
-KaiOS, as with the discontinued Firefox OS, leverages the Gecko browser engine at its core, and can run apps based on lightweight web technologies. This puts KaiOS in a special position unlike others: it delivers efficient performance comparable as full-featured operating systems, while having as limited as 256MB of RAM; and unlike semi-basic operating systems such as S30+, it can also handle multiple processes at once.
+*Working on it...*
