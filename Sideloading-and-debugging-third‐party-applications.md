@@ -1,23 +1,10 @@
-According to How-To Geek, [sideloading] is 'the practice of installing software on a device without using the approved app store or software distribution channel' (not to be confused with the term *[jailbreaking]* on iOS devices, which is the act of using exploits to bypass Apple's security restrictions on their devices).
+*Not to be confused with [jailbreaking] on iOS devices, which is the act of using exploits to bypass Apple's security restrictions on their devices.*
+
+<!-- OLDER VERSION -->
 
 BananaHackers' definitions put this phone and most other KaiOS 2.5.4 devices in the first category, which means that you can install and debug apps from outside sources, but with a few caveats: apps with 'forbidden' permissions, like `embed-apps`, `embed-widgets` and `engmode-extension` cannot be sideloaded, and you cannot debug apps that came with the device using WebIDE's Developer Tools (you can, however, see the system's global warnings and errors with `adb logcat`).
 
 **Do note that OmniSD, one of the methods used for on-device sideloading, and many Gerda-related apps requires the `navigator.mozApps.mgmt.import` API that has been removed from KaiOS 2.5.2.2.** However, the Privileged factory reset feature that could be used on KaiOS 2.5.2 and older can now be activated after permanent rooting to gain privileged userspace session.
-
-<details>
-  <summary>Why sideloading?</summary>
-
----
-According to [How-To Geek](https://www.howtogeek.com/773639/what-is-sideloading-and-should-you-do-it), sideloading is 'the practice of installing software on a device without using the approved app store or software distribution channel'. You may want to do so because you found a cool piece of software is not in the device's app store, either because it doesn't meet the app store's standards, it's not available in your country, or you're a developer and looking to test your app before making it public.
-
-This is where Android Debug Bridge (ADB) and WebIDE comes in. Every electronic device has some special protocols for developers and engineers to communicate and do special operations, like sideloading apps, and KaiOS devices are no different. ADB and WebIDE are handy tools for engineers to decode those protocols.
-
-For those born after the 90s, ADB works in the command-line interface, which is a way of talking to the computer using only the keyboard, where you type instructions for the computer to execute ([freeCodeCamp](https://www.freecodecamp.org/news/command-line-for-beginners)). On the other hand, WebIDE works in graphical—which is what you usually see on phones and computers—where you can use the mouse or touchscreen to interact with things (like what you're doing right now).
-
-Why do we use ADB and a browser for WebIDE? KaiOS inherited most of its development from Mozilla's now-defunct Firefox OS. Firefox OS and KaiOS devices use an Android compatibility layer to work better with the hardware. Mozilla also needed to have a place in their browser for Firefox OS development.
-
----
-</details>
 
 ## ADB and WebIDE
 <img align="right" width="320" alt="Screenshot of the USB Storage toggle in Settings app, with an USB icon and a bug icon shown in the status bar" src="https://github.com/minhduc-bui1/nokia-leo/assets/93396463/1ebf59a2-0435-47a5-b98b-d0d209944036">
@@ -92,5 +79,4 @@ cd kaiosrt
 
 > To remove unwanted apps from the phone, you can use [this fork of Luxferre's AppBuster](https://github.com/minhduc-bui1/AppBuster) which lets you disable any apps you don't need and enable them again if you want.
 
-[sideloading]: https://www.howtogeek.com/773639/what-is-sideloading-and-should-you-do-it
 [jailbreaking]: https://en.wikipedia.org/wiki/IOS_jailbreaking
