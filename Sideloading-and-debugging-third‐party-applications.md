@@ -1,4 +1,4 @@
-*Not to be confused with [jailbreaking] on iOS devices, which is the act of using exploits to bypass Apple's security restrictions on their devices.*
+*Not to be confused with [jailbreaking] on iOS devices, which is the act of using exploits to gain elevated permissions and bypass Apple's security restrictions on their devices.*
 
 <!-- OLDER VERSION -->
 
