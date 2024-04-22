@@ -1,6 +1,15 @@
 *Not to be confused with [jailbreaking] on iOS devices, which is the act of using exploits to gain elevated permissions and bypass Apple's security restrictions on their devices.*
 
-<!-- OLDER VERSION -->
+On debug-enabled devices, there are various methods to install third-party apps on a KaiOS device, two of the most popular being WebIDE, a tool developed by Mozilla for Firefox OS, and `gdeploy`, developed by Luxferre for use in CLI environment.
+
+
+
+
+
+
+
+
+
 
 BananaHackers' definitions put this phone and most other KaiOS 2.5.4 devices in the first category, which means that you can install and debug apps from outside sources, but with a few caveats: apps with 'forbidden' permissions, like `embed-apps`, `embed-widgets` and `engmode-extension` cannot be sideloaded, and you cannot debug apps that came with the device using WebIDE's Developer Tools (you can, however, see the system's global warnings and errors with `adb logcat`).
 
