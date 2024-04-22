@@ -1,6 +1,6 @@
 *Not to be confused with [jailbreaking] on iOS devices, which is the act of using exploits to gain elevated permissions and bypass Apple's security restrictions on their devices.*
 
-On debug-enabled devices, there are various methods to install third-party apps on a KaiOS device, two of the most popular being WebIDE, a tool developed by Mozilla for Firefox OS, and `gdeploy`, developed by Luxferre for use in CLI environment.
+On debug-enabled KaiOS devices, there are various methods to install third-party apps, two of the most popular being WebIDE, a tool developed by Mozilla for Firefox OS, and `gdeploy`, developed by Luxferre for use in CLI environment.
 
 
 
