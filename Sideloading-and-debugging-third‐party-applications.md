@@ -1,3 +1,5 @@
+According to How-To Geek, [sideloading] is 'the practice of installing software on a device without using the approved app store or software distribution channel' (not to be confused with the term *[jailbreaking]* on iOS devices, which is the act of using exploits to bypass Apple's security restrictions on their devices).
+
 BananaHackers' definitions put this phone and most other KaiOS 2.5.4 devices in the first category, which means that you can install and debug apps from outside sources, but with a few caveats: apps with 'forbidden' permissions, like `embed-apps`, `embed-widgets` and `engmode-extension` cannot be sideloaded, and you cannot debug apps that came with the device using WebIDE's Developer Tools (you can, however, see the system's global warnings and errors with `adb logcat`).
 
 **Do note that OmniSD, one of the methods used for on-device sideloading, and many Gerda-related apps requires the `navigator.mozApps.mgmt.import` API that has been removed from KaiOS 2.5.2.2.** However, the Privileged factory reset feature that could be used on KaiOS 2.5.2 and older can now be activated after permanent rooting to gain privileged userspace session.
@@ -89,3 +91,6 @@ cd kaiosrt
 - [Make KaiOS Install](https://github.com/jkelol111/make-kaios-install): another command-line tool to install apps using KaiOS's remote debugging protocol.
 
 > To remove unwanted apps from the phone, you can use [this fork of Luxferre's AppBuster](https://github.com/minhduc-bui1/AppBuster) which lets you disable any apps you don't need and enable them again if you want.
+
+[sideloading]: https://www.howtogeek.com/773639/what-is-sideloading-and-should-you-do-it
+[jailbreaking]: https://en.wikipedia.org/wiki/IOS_jailbreaking
