@@ -1,6 +1,6 @@
-> As with many other KaiOS 2.5.4 devices, the 6300 4G is classified as debug-enabled: this means that you can install and debug apps from outside sources as you wish. However, this comes with a few caveats: you cannot install apps with 'forbidden' permissions (`embed-apps`, `embed-widgets` and `engmode-extension`, such as Wallace Toolbox), or debug apps that come with the phone using WebIDE's DevTools; although you can check the global warnings and errors with `adb logcat`.
-> 
-> **Do note that OmniSD, one method used for on-device sideloading, plus many Gerda-related apps do NOT work on this phone.** They require the `navigator.mozApps.mgmt.import` API that has been removed from KaiOS 2.5.2.2. However, the Privileged factory reset feature that could be used on KaiOS 2.5.2 and older can now be activated after permanent rooting to gain privileged userspace session.
+As with many other KaiOS 2.5.4 devices, the 6300 4G is classified as debug-enabled: this means that you can install and debug apps from outside sources as you wish. However, this comes with a few caveats: you cannot install apps with 'forbidden' permissions (`embed-apps`, `embed-widgets` and `engmode-extension`, such as Wallace Toolbox), or debug apps that come with the phone using WebIDE's DevTools; although you can check the global warnings and errors with `adb logcat`.
+
+**Do note that OmniSD, one method used for on-device sideloading, plus many Gerda-related apps do NOT work on this phone.** They require the `navigator.mozApps.mgmt.import` API that has been removed from KaiOS 2.5.2.2. However, the Privileged factory reset feature that could be used on KaiOS 2.5.2 and older can now be activated after permanent rooting to gain privileged userspace session.
 
 # ADB and WebIDE
 > [!NOTE]
@@ -26,7 +26,29 @@ We'll refer to this guide as the main, officially supported method of installing
 [^4]: https://kaios.dev/2024/03/kaios-system-properties/
 [^5]: https://www.infoq.com/news/2014/06/webide/
 
-## What we'll need
+## What we need
+- a phone running KaiOS 2.5 (again, KaiOS 3 users should NOT follow this guide);
+- a x86_64 computer running Windows, macOS or Linux;
+- an USB cable with data transferring capability;
+- an Internet connection for both your phone and computer;
+- an archiver: built-in file manager on macOS/Linux, [7-Zip](https://www.7-zip.org/download.html) or WinRAR on Windows; 
+- latest version of Android Debug Bridge (ADB): [Windows](https://dl.google.com/android/repository/platform-tools-latest-windows.zip), [macOS](https://dl.google.com/android/repository/platform-tools-latest-darwin.zip), [Linux](https://dl.google.com/android/repository/platform-tools-latest-linux.zip)
+  - you can also install from your operating system's package manager:
+  - Windows:
+    - [Chocolatey](https://community.chocolatey.org/packages/adb): `choco install adb`
+    - Scoop: `scoop install main/adb` 
+    - `winget` [prohibits installing executables with symlinks](https://github.com/microsoft/winget-pkgs/issues/4082)
+  - [macOS (Homebrew)](https://formulae.brew.sh/cask/android-platform-tools): `brew install android-platform-tools`
+  - Debian/Ubuntu: `sudo apt-get install adb`
+  - [Fedora](https://packages.fedoraproject.org/pkgs/android-tools/android-tools): `sudo dnf install android-tools`
+  - [Arch](https://archlinux.org/packages/extra/x86_64/android-tools)/Manjaro: `sudo pacman -S android-tools`
+  - tip: If you download the SDK from Android Developers' website, [include the extracted ADB folder in PATH for quick access](https://gist.github.com/nex3/c395b2f8fd4b02068be37c961301caa7). This will be handled for you if you've installed ADB via package manager.
+- Mozilla got rid of the old WebIDE since Firefox 59, so we'll have to install an older version of Firefox:
+  - [Waterfox Classic](https://classic.waterfox.net): the most recently maintained browser which still has old WebIDE
+  - [Pale Moon 28.6.1](https://archive.palemoon.org/palemoon/28.x/28.6.1/) (Windows/Linux)
+  - Firefox 59 (ESR 52.9): the last official Firefox version to be bundled with working WebIDE and other tools for development on Firefox OS devices, before Mozilla decided to kill the project in 2016. Archives of all Firefox releases can be found [here](https://archive.mozilla.org).
+
+## Turn on debugging mode on your phone
 <img align="right" width="320" alt="Screenshot of the USB Storage toggle in Settings app, with an USB icon and a bug icon shown in the status bar" src="https://github.com/minhduc-bui1/nokia-leo/assets/93396463/1ebf59a2-0435-47a5-b98b-d0d209944036">
 
 1. Turn on debugging mode on the phone by dialing `*#*#debug#*#*` on the home screen.
