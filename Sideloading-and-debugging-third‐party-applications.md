@@ -103,12 +103,12 @@ If you happen to be on the go without any USB cables, it is possible to connect 
 8. To sideload an application, download a packaged file (you can find great apps on [BananaHackers Store](https://store.bananahackers.net) and GitHub!) and extract it into a dedicated folder.
 	- Again, on macOS or Linux, you can double-click the downloaded archive and let the file manager do the rest. On Windows, right-click the archive, select 7-Zip's or WinRAR's context menu, and choose Extract to [filename]...
 	- Make sure that there's a `manifest.webapp` at the root of the extracted folder. If you see an `application.zip` (which indicates that the app was packaged for OmniSD), extract it.
-9. In WebIDE, select Open Packaged App in its left sidebar and navigate to the root of the app folder you just extracted (again, make sure that there's a `manifest.webapp` at the root!)
+9. In WebIDE, select Open Packaged App in its left sidebar and navigate to the root of the app folder you just extracted (again, make sure that there's a `manifest.webapp` at its root!)
 10. Once you get the app loaded with no errors, press the triangle Install and Run in the top bar to sideload.
 
-*You can safely ignore these warnings:*
-- "app submission to the Marketplace requires a [size in px] icon": if you were to upload your apps to the Firefox Marketplace, a 128px icon is required to display your app in the splash screen. While KaiStore also requires app icons to be in certain sizes, a 128px icon is no longer necessary, only 56px and 112px. You can get rid of this error by including a 128px icon in the app's manifest.
-- "'certified' apps are not fully supported on the App manager" if you're trying to install apps that requires certain *niche* system APIs.
+*Feel free to ignore this warning: "app submission to the Marketplace requires a [size in px] icon". if you were to upload your apps to the Firefox Marketplace, a 128px icon is required to display your app in the splash screen. While KaiStore also requires app icons to be in certain sizes, a 128px icon is no longer necessary, only 56px and 112px.[^6] You can get rid of this error by including a 128px icon in the app's manifest.*
+
+[^6]: https://developer.kaiostech.com/docs/distribution/submission-guideline/
 
 # gdeploy
 `gdeploy` is a small cross-platform command-line utility developed by Luxferre as an alternative to the graphical WebIDE, and can even be used as NodeJS module/library. According to Luxferre, 'it uses the same `firefox-client` backend but has much simpler architecture for application management'.
