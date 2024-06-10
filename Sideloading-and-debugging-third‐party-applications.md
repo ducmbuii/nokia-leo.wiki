@@ -60,6 +60,9 @@ We'll refer to this guide as the main, officially supported method of installing
 3. On the computer, install or download the SDK tools on Android Developers' website, which contains ADB.
 	- Extract the downloaded archive to a folder. On macOS or Linux, you can double-click the file and let the file manager do the job; on Windows, right-click the file, select 7-Zip's or WinRAR's context menu, then choose Extract here.
 	- Open the extracted `platform-tools` folder using Command Prompt or Terminal. On macOS or Linux, open Terminal, navigate to the folder with `cd Downloads/platform-tools` (or wherever you extracted the folder). On Windows, open the `platform-tools` folder with Explorer, select the address bar, type `cmd` and press Enter.
+
+![](https://raw.githubusercontent.com/bmndc/nokia-leo/docs/assets/img/sdk_website.png)
+
 4. Type `adb devices` to start the ADB daemon. ADB will automatically detect your phone in debugging mode. If you see a `device`, you're good to go! Otherwise:
 	- if the operating system states that `adb` is not a valid command, check if you're in the right folder and/or if `platform-tools` was properly added in PATH. You may need to specify `./adb.exe devices` to tell the OS where to look for ADB, or make ADB an executable: `chmod +x adb`.
 	- if ADB executes but nothing appears under "List of devices attached" (as shown below), check if your phone is properly connected to the computer. On Windows, you may need to open Driver Manager (Win + R, `devmgmt.msc`) and look for any USB peripherals with missing drivers, and install accordingly.
@@ -84,6 +87,9 @@ If you happen to be on the go without any USB cables, it is possible to connect 
 ## Set up and connect to WebIDE
 
 5. We'll use Waterfox Classic for WebIDE, as this is the most recently maintained browser to-date, but setting up WebIDE on other browsers should be similar. Download and install either the latest version of Waterfox Classic, Firefox 59/ESR 52.9 or Pale Moon 28.6.1 corresponding to your operating system.
+
+![](https://raw.githubusercontent.com/bmndc/nokia-leo/docs/assets/img/waterfox_classic.png)
+
 6. Open the browser and press the hamburger menu button at the right end of the toolbar, select Developer, WebIDE (shortcut: Shift + F8) to open the WebIDE window.
 7. Your phone’s name should appear in the right pane as an option under USB Devices. Click it to connect.
 	- If you don't see any devices, either because you're setting up WebIDE for the first time, or your browser doesn't have a working `adbd` daemon, type this into Command Prompt or Terminal to forward ADB access to TCP socket 6000: `adb forward tcp:6000 localfilesystem:/data/local/debugger-socket`
