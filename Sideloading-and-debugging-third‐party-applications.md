@@ -75,9 +75,10 @@ $ adb devices
 * daemon not running; starting now at tcp:5037  
 * daemon started successfully  
 List of devices attached
+1a2b3c4d        device
 
-
-// there should be a device with random ID above
+$ adb forward tcp:6000 localfilesystem:/data/local/debugger-socket
+6000
 ```
 
 ### Connect to ADB over Wi-Fi
