@@ -55,22 +55,19 @@ We'll refer to this guide as the main, officially supported method of installing
 
 ## Turn on debugging mode & ADB
 
-1. Turn on debugging mode on your phone.
-	- This step will vary for each device, from as simple as dialing debug codes `*#*#33284#*#*` on Qualcomm devices and `*#*#0574#*#*` on Spreadtrum devices, change the hidden Debugging setting to ADB and DevTools, or as complicated as modifying the filesystem on MediaTek devices.
-	- It's recommended to take a look at your specific phone in [Devices page on BananaHackers Wiki](https://wiki.bananahackers.net).
-2. Connect your phone to the computer with the USB cable.
-3. On the computer, install or download the SDK tools on Android Developers' website, which contains ADB.
-	3a. Extract the downloaded archive to a folder. On macOS or Linux, you can double-click the file and let the file manager do the job; on Windows, right-click the file, select 7-Zip's or WinRAR's context menu, then choose Extract here.
-	- Open the extracted `platform-tools` folder using Command Prompt or Terminal. On macOS or Linux, open Terminal, navigate to the folder with `cd Downloads/platform-tools` (or wherever you extracted the folder). On Windows, open the `platform-tools` folder with Explorer, select the address bar, type `cmd` and press Enter.
+Begin by turning on debugging mode on your phone and connecting your phone to the computer with the USB cable. This step will differ for each device; if you're unsure, it's best to look up your phone on the [Devices page on BananaHackers Wiki](https://wiki.bananahackers.net).
+
+On your computer, install ADB from the package manager, or download the SDK Platform Tools from Android Developers' website, which should contain the latest version of ADB. Extract the downloaded archive to a folder, then navigate to the `platform-tools` folder using Command Prompt or Terminal.
 
 ![](https://raw.githubusercontent.com/bmndc/nokia-leo/docs/assets/images/webide/sdk-download.png)
 
-4. Type `adb devices` to start the ADB daemon. ADB will automatically detect your phone in debugging mode. If you see a `device`, you're good to go! Otherwise:
-	- if the operating system states that `adb` is not a valid command, check if you're in the right folder and/or if `platform-tools` was properly added in PATH. You may need to specify `./adb.exe devices` to tell the OS where to look for ADB, or make ADB an executable: `chmod +x adb`.
-	- if ADB executes but nothing appears under "List of devices attached" (as shown below), check if your phone is properly connected to the computer. On Windows, you may need to open Driver Manager (Win + R, `devmgmt.msc`) and look for any USB peripherals with missing drivers, and install accordingly.
-	- if you’re connecting to a Linux-based computer, you may need to go to Settings, Storage and turn on USB Storage on the phone for `udev` to properly register your phone as an USB peripheral with external storage. An icon in the status bar will appear indicating storage access via USB. (If you don't wish to do this, see Setting up USB access on Linux below.)
-	- on macOS and Linux, `udev` and `lsusb` are your friends to troubleshoot any USB connection issues here
-	- if a device appears as `unauthorized`, it means that you need to approve the ADB connection to your phone with a pop-up on your phone's screen. Except... KaiOS does not have such thing! You're pretty much stuck here until someone figures out how to get your phone accessible by ADB; this should already be reflected on the Devices page. 
+Start the ADB daemon by typing `adb devices`. ADB will automatically detect your phone in debugging mode. Proceed when you see a `device`, otherwise:
+
+- if the operating system states that `adb` is not a valid command, check if you're in the right folder and/or if `platform-tools` was properly added in PATH. You may need to specify `./adb.exe devices` to tell the OS where to look for ADB, or make ADB an executable: `chmod +x adb`.
+- if ADB executes but nothing appears under "List of devices attached" (as shown below), check if your phone is properly connected to the computer. On Windows, you may need to open Driver Manager (<kbd>Win</kbd> + <kbd>R</kbd>, `devmgmt.msc`) and look for any USB peripherals with missing drivers, and install accordingly.
+- if you’re connecting to a Linux-based computer, you may need to go to Settings, Storage and turn on USB Storage on the phone for `udev` to properly register your phone as an USB peripheral with external storage. An icon in the status bar will appear indicating storage access via USB. (If you don't wish to do this, see Setting up USB access on Linux below.)
+- on macOS and Linux, `udev` and `lsusb` are your friends to troubleshoot any USB connection issues here
+- if a device appears as `unauthorized`, it means that you need to approve the ADB connection to your phone with a pop-up on your phone's screen. Except... KaiOS does not have such thing! You're pretty much stuck here until someone figures out how to get your phone accessible by ADB.
 
 ```console
 $ adb devices
@@ -78,9 +75,6 @@ $ adb devices
 * daemon started successfully  
 List of devices attached
 1a2b3c4d        device
-
-$ adb forward tcp:6000 localfilesystem:/data/local/debugger-socket
-6000
 ```
 
 ### Connect to ADB over Wi-Fi
@@ -89,18 +83,24 @@ If you happen to be on the go without any USB cables, it is possible to connect 
 
 ## Set up & connect to WebIDE
 
-5. We'll use Waterfox Classic for WebIDE, as this is the most recently maintained browser to-date, but setting up WebIDE on other browsers should be similar. Download and install either the latest version of Waterfox Classic, Firefox 59/ESR 52.9 or Pale Moon 28.6.1 corresponding to your operating system.
+Download and install either the latest version of Waterfox Classic, Firefox 59/ESR 52.9 or Pale Moon 28.6.1 corresponding to your operating system. We'll use Waterfox Classic for WebIDE here, as this is the most recently maintained browser to-date, but setting up WebIDE on other browsers should not be different.
 
 ![](https://raw.githubusercontent.com/bmndc/nokia-leo/docs/assets/images/webide/waterfox-download.png)
 
-6. Open the browser and press the hamburger menu button at the right end of the toolbar, select Developer (tenth option from top to bottom, left to right), WebIDE (or press its shortcut: <kbd>Shift</kbd> + <kbd>F8</kbd>) to open the WebIDE window.
+Open the browser and press the hamburger menu button at the right end of the toolbar, select Developer (tenth option from top to bottom, left to right), WebIDE (or press its shortcut: <kbd>Shift</kbd> + <kbd>F8</kbd>) to open the WebIDE window.
 
 ![](https://raw.githubusercontent.com/bmndc/nokia-leo/docs/assets/images/webide/waterfox-menu.png)
 
-7. Your phone’s name should appear in the right pane as an option under USB Devices. Click it to connect.
-	- If you don't see any devices, either because you're setting up WebIDE for the first time, or your browser doesn't have a working `adbd` daemon, type this into Command Prompt or Terminal to forward ADB access to TCP socket 6000: `adb forward tcp:6000 localfilesystem:/data/local/debugger-socket`
-	- Then, click Remote Runtime in the right pane, leave it as default at `localhost:6000` and press OK.
-	- If you see a yellow banner stating "Operation failed: Connecting to Remote Runtime"... it simply means that your phone rejected DevTools access. Did you miss any steps when getting your phone debug-enabled? Otherwise, you're stuck here until someone figures out how to get it accessible by DevTools.
+Your phone’s name should appear in the right pane as an option under USB Devices. Click it to connect.
+
+If you don't see any devices, either because you're setting up WebIDE for the first time, or your browser doesn't have a working `adbd` daemon, forward ADB access to TCP socket 6000:
+
+```console
+$ adb forward tcp:6000 localfilesystem:/data/local/debugger-socket
+6000
+```
+
+Then, click Remote Runtime in the right pane, leave it as default at `localhost:6000` and press OK. If you still see a yellow banner stating "Operation failed: Connecting to Remote Runtime", either you set the incorrect socket or your phone rejected DevTools access.
 
 <p align="center"><img src="https://raw.githubusercontent.com/bmndc/nokia-leo/docs/assets/images/webide/webide-remote.png"></p>
 
@@ -108,17 +108,15 @@ If you happen to be on the go without any USB cables, it is possible to connect 
 
 ## Ready to sideload apps
 
-8. To sideload an application, download a packaged file (you can find great apps on [BananaHackers Store](https://store.bananahackers.net) and GitHub!) and extract it into a dedicated folder.
-	- Again, on macOS or Linux, you can double-click the downloaded archive and let the file manager do the rest. On Windows, right-click the archive, select 7-Zip's or WinRAR's context menu, and choose Extract to [filename]...
-	- Make sure that there's a `manifest.webapp` at the root of the extracted folder. If you see an `application.zip` (which indicates that the app was packaged for OmniSD), extract it.
+To sideload an application, download a packaged file (you can find great apps on [BananaHackers Store](https://store.bananahackers.net) and GitHub!) and extract it into a dedicated folder. Make sure that there's a `manifest.webapp` at the root of the extracted folder. If you see an `application.zip` (which indicates the app was packaged for OmniSD), unzip it.
 
 <p align="center"><img src="https://raw.githubusercontent.com/bmndc/nokia-leo/docs/assets/images/webide/explorer-manifest.png"></p>
 
-9. In WebIDE, select Open Packaged App in its left sidebar and navigate to the root of the app folder you just extracted (again, make sure that there's a `manifest.webapp` at its root!)
+In WebIDE, select Open Packaged App in its left sidebar and navigate to the root of the app folder you just extracted (again, make sure that there's a `manifest.webapp` at its root!)
 
 <p align="center"><img src="https://raw.githubusercontent.com/bmndc/nokia-leo/docs/assets/images/webide/webide-loadapp.png"></p>
 
-10. Once you get the app loaded with no errors, press the triangle Install and Run in the top bar to sideload.
+Once you get the app loaded with no errors, press the triangle Install and Run in the top bar to sideload.
 
 *Feel free to ignore this warning: "app submission to the Marketplace requires a [size in px] icon". if you were to upload your apps to the Firefox Marketplace, a 128px icon is required to display your app in the splash screen. While KaiStore also requires app icons to be in certain sizes, a 128px icon is no longer necessary, only 56px and 112px.[^6] You can get rid of this error by including a 128px icon in the app's manifest.*
 
