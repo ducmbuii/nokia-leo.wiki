@@ -87,9 +87,9 @@ Download and install either the latest version of Waterfox Classic, Firefox 59/E
 
 ![](https://raw.githubusercontent.com/bmndc/nokia-leo/docs/assets/images/webide/waterfox-download.png)
 
-Open the browser and press the hamburger menu button at the right end of the toolbar, select Developer (tenth option from top to bottom, left to right), WebIDE (or press its shortcut: <kbd>Shift</kbd> + <kbd>F8</kbd>) to open the WebIDE window.
+Open the browser and press <kbd>Alt</kbd> to show the menu bar, then select Tools, Web Developer, WebIDE (or press its shortcut: <kbd>Shift</kbd> + <kbd>F8</kbd>) to open WebIDE.
 
-![](https://raw.githubusercontent.com/bmndc/nokia-leo/docs/assets/images/webide/waterfox-menu.png)
+<p align="center"><img src="https://raw.githubusercontent.com/bmndc/nokia-leo/docs/assets/images/webide/waterfox-menu.png"></p>
 
 Your phone’s name should appear in the right pane as an option under USB Devices. Click it to connect.
 
