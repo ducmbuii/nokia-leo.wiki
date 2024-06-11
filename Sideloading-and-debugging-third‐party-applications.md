@@ -51,6 +51,8 @@ We'll refer to this guide as the main, officially supported method of installing
     - [Pale Moon 28.6.1](https://archive.palemoon.org/palemoon/28.x/28.6.1/) (Windows/Linux): a popular fork of Firefox with older user interface, legacy Firefox add-on support and always runs in single-process mode.
     - Firefox 59 (ESR 52.9): the last official Firefox version to be bundled with working WebIDE and other tools for development on Firefox OS devices, before Mozilla decided to kill the project in 2016. Archives of all Firefox releases can be found [here](https://archive.mozilla.org).
 
+*Need a video tutorial? If you’re on Linux, KaiOS Technologies officially made one for their own WebIDE client KaiOSRT which can be found [here](https://www.youtube.com/watch?v=wI-HW2cLrew). Alternatively, there’s also one on BananaHackers’ YouTube channel [here](https://www.youtube.com/watch?v=SoKD7IBTvM4).*
+
 ## Turn on debugging mode & ADB
 
 1. Turn on debugging mode on your phone.
@@ -58,7 +60,7 @@ We'll refer to this guide as the main, officially supported method of installing
 	- It's recommended to take a look at your specific phone in [Devices page on BananaHackers Wiki](https://wiki.bananahackers.net).
 2. Connect your phone to the computer with the USB cable.
 3. On the computer, install or download the SDK tools on Android Developers' website, which contains ADB.
-	- Extract the downloaded archive to a folder. On macOS or Linux, you can double-click the file and let the file manager do the job; on Windows, right-click the file, select 7-Zip's or WinRAR's context menu, then choose Extract here.
+	3a. Extract the downloaded archive to a folder. On macOS or Linux, you can double-click the file and let the file manager do the job; on Windows, right-click the file, select 7-Zip's or WinRAR's context menu, then choose Extract here.
 	- Open the extracted `platform-tools` folder using Command Prompt or Terminal. On macOS or Linux, open Terminal, navigate to the folder with `cd Downloads/platform-tools` (or wherever you extracted the folder). On Windows, open the `platform-tools` folder with Explorer, select the address bar, type `cmd` and press Enter.
 
 ![](https://raw.githubusercontent.com/bmndc/nokia-leo/docs/assets/images/webide/sdk-download.png)
