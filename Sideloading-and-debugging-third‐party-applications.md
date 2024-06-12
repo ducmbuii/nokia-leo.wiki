@@ -224,7 +224,11 @@ Open `/etc/udev/rules.d/51-android.rules` in your preferred text editor with roo
 SUBSYSTEM=="usb", ATTR{idVendor}=="05c6", MODE="0664", GROUP="plugdev"
 ```
 
-This will allow read-write access to the USB device with vendor ID `05c6` for the system and users in the `plugdev` group, and read-only access for others (`rw-rw-r--`).
+This will allow read-write access to the USB device with vendor ID `05c6` for the system and users in the `plugdev` group, and read-only access for others (`rw-rw-r--`). Add yourself in the `plugdev` group:
+
+```console
+# usermod -aG plugdev $LOGNAME
+```
 
 Execute this command as root to make `51-android.rules` read-only for all users on the system:
 
@@ -241,3 +245,10 @@ $ echo "0x05c6" > ~/.android/adb_usb.ini
 Finally, re-run `adb devices`.
 
 > jkelol111's [Make KaiOS Install](https://github.com/jkelol111/make-kaios-install) is another command-line tool to install apps using KaiOS's remote debugging protocol. Instructions on using this tool can be found on the repository's README.
+
+**References used for this page**
+
+- [ADB & Fastboot](https://ivan-hc.github.io/bananahackers/adb.html) and [WebIDE and other Development tools](https://ivan-hc.github.io/bananahackers/webide.html) on BananaHackers website
+- Martin Kaptein's [Side-loading and deploying custom apps to KaiOS](https://mk24.me/blog/sideloading-and-deploying-apps-to-kai-os/) blog post
+- [Android Debug Bridge](https://wiki.archlinux.org/title/Android_Debug_Bridge) on Arch Linux Wiki, distributed under GNU Free Documentation License 1.3
+- [Run apps on a hardware device](https://developer.android.com/studio/run/device) on Android Developers' website, distributed under Apache 2.0 License
