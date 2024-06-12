@@ -55,6 +55,7 @@ We'll refer to this guide as the main, officially supported method of installing
     - [Waterfox Classic](https://classic.waterfox.net): the most recently maintained browser which still has old WebIDE
     - [Pale Moon 28.6.1](https://archive.palemoon.org/palemoon/28.x/28.6.1/) (Windows/Linux): a popular fork of Firefox with older user interface, legacy Firefox add-on support and always runs in single-process mode.
     - Firefox 59 (ESR 52.9): the last official Firefox version to be bundled with working WebIDE and other tools for development on Firefox OS devices, before Mozilla decided to kill the project in 2016. Archives of all Firefox releases can be found [here](https://archive.mozilla.org).
+    - [KaiOS RunTime](https://s3.amazonaws.com/kaicloudsimulatordl/developer-portal/simulator/Kaiosrt_ubuntu.tar.bz2) (Ubuntu): official development environment for KaiOS 2.5 made by KaiOS. It's also possible to get KaiOSRT to work on Windows 10 and later using Windows Subsystem for Linux (WSLg). [See this video on YouTube for action](https://youtu.be/eg2SOCTMxYU).
 
 *Need a video tutorial? If you’re on Linux, KaiOS Technologies officially made one for their own WebIDE client KaiOSRT which can be found [here](https://www.youtube.com/watch?v=wI-HW2cLrew). Alternatively, there’s also one on BananaHackers’ YouTube channel [here](https://www.youtube.com/watch?v=SoKD7IBTvM4).*
 
@@ -107,7 +108,7 @@ $ adb forward tcp:6000 localfilesystem:/data/local/debugger-socket
 6000
 ```
 
-Replace `192.168.1.14` with your phone's IP address assigned by your local network—the same network your computer is on.
+Replace `192.168.1.14` with your phone's IP address assigned by local network—the same network your computer is on.
 
 You can find your phone's local IP address (192.168.1.x) by going to Settings, Network & Connectivity, Wi-Fi, Available networks, click on the connected Wi-Fi access point and look under IP address; or download N4NO’s [My IP Address](https://www.kaiostech.com/store/apps/?bundle_id=com.n4no.myipaddress) from KaiStore.
 
@@ -239,21 +240,4 @@ $ echo "0x05c6" > ~/.android/adb_usb.ini
 
 Finally, re-run `adb devices`.
 
-# Other means of sideloading
-
-- KaiOS RunTime (Linux): official developing environment for KaiOS 2.5 made by KaiOS Technologies. To download and set up KaiOSRT on Ubuntu, type these commands one-by-one in Terminal:
-
-```console
-wget https://s3.amazonaws.com/kaicloudsimulatordl/developer-portal/simulator/Kaiosrt_ubuntu.tar.bz2
-tar -axvf Kaiosrt_ubuntu.tar.bz2
-cd kaiosrt-v2.5-ubuntu-20190925163557-n378
-tar -axvf kaiosrt-v2.5.en-US.linux-x86_64.tar.bz2
-cd kaiosrt
-./kaiosrt
-```
-
-*It's also possible to get KaiOSRT to work on Windows 10 and later using Windows Subsystem for Linux (WSLg). [See this video on YouTube for action](https://youtu.be/eg2SOCTMxYU).*
-
-- [Make KaiOS Install](https://github.com/jkelol111/make-kaios-install): another command-line tool to install apps using KaiOS's remote debugging protocol.
-
-> To remove unwanted apps from the phone, you can use [this fork of Luxferre's AppBuster](https://github.com/minhduc-bui1/AppBuster) which lets you disable any apps you don't need and enable them again if you want.
+> jkelol111's [Make KaiOS Install](https://github.com/jkelol111/make-kaios-install) is another command-line tool to install apps using KaiOS's remote debugging protocol. Instructions on using this tool can be found on the repository's README.
