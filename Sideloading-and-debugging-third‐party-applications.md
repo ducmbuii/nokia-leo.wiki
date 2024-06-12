@@ -6,7 +6,7 @@ To turn on debugging mode on the 6300 4G, dial `*#*#33284#*#*`. You should see a
 
 Dial the code again to exit debugging mode.
 
-Do note that on-device sideloading OmniSD, plus many Gerda-related apps which require `navigator.mozApps.mgmt.import` API that has been removed from KaiOS 2.5.2.2, will no longer work on this phone. OmniSD's Privileged factory reset feature, however, can be used after permanent rooting to gain privileged userspace session.
+Note that on-device sideloading OmniSD, plus many Gerda-related apps which require `navigator.mozApps.mgmt.import` API that has been removed from KaiOS 2.5.2.2, will no longer work on this phone. OmniSD's Privileged factory reset feature, however, can be used after permanent rooting to gain privileged userspace session.
 
 # ADB and WebIDE
 
