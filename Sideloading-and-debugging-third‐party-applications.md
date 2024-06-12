@@ -6,14 +6,14 @@ To turn on debugging mode on the 6300 4G, dial `*#*#33284#*#*`. You should see a
 
 Dial the code again to exit debugging mode.
 
-Note that on-device sideloading OmniSD, plus many Gerda-related apps which require `navigator.mozApps.mgmt.import` API that has been removed from KaiOS 2.5.2.2, will no longer work on this phone. OmniSD's Privileged factory reset feature, however, can be used after permanent rooting to gain privileged userspace session.
+Do note that on-device sideloading OmniSD, plus many Gerda-related apps which require the `navigator.mozApps.mgmt.import` API that has been removed from KaiOS 2.5.2.2, will no longer work on this phone. OmniSD's Privileged factory reset feature, however, can be used after permanent rooting to gain privileged userspace session.
 
 # ADB and WebIDE
 
 > [!NOTE]
 > This guide is only applicable on debug-enabled KaiOS 2.5 devices, and is no longer relevant for recent versions. In 2021, Mozilla partnered with KaiOS Technologies to "modernize the old Boot2Gecko codebase to run atop a modern Gecko so that it can be used by KaiOS as a basis for their future phones"[^1], and redesigned WebIDE in the process (currently included in Firefox Developer Edition).
 > 
-> For debug-enabled KaiOS 3 devices, follow the instructions for KaiOS’s `appscmd` on [the official Developer Portal](https://developer.kaiostech.com/docs/sfp-3.0/getting-started/env-setup/os-env-setup).
+> For debug-enabled KaiOS 3 devices, follow the instructions on using KaiOS’s in-house `appscmd` on [the official Developer Portal](https://developer.kaiostech.com/docs/sfp-3.0/getting-started/env-setup/os-env-setup).
 >
 > Before proceeding, make sure that your phone is debug-enabled, or you have taken steps to enable debugging capability on your phone. To check if your phone is debug-enabled, go to [Devices page on BananaHackers Wiki](https://wiki.bananahackers.net/devices).
 >
@@ -193,7 +193,47 @@ npm i && npm link
 gdeploy install [DIR_PATH]
 ```
 
-**Other means of sideloading**
+# Setting up USB access on Linux
+
+Dedicated to those adrenaline-fueled who want to complicate their lives.
+
+For security reasons, if you want to plug in your phone for debugging only and without USB Storage on, which would grant your computer access to the phone's internal storage, you will need to set `udev` rules to grant `plugdev` read-write access to the socket on your phone.
+
+Install `wget` and `coreutils` if they're not already installed, then download and install `51-android.rules` by typing:
+
+```
+$ wget -S -O - https://raw.githubusercontent.com/cm-b2g/B2G/1230463/tools/51-android.rules | sudo tee >/dev/null /etc/udev/rules.d/51-android.rules; sudo udevadm control --reload-rules
+```
+
+`wget` will fetch a list of `udev` rules from the cm-b2g/B2G repository, then pass the result to `tee` which will write the content onto `/etc/udev/rules.d/51-android.rules` without displaying any output in Terminal, and `udevadm` will then reload the rules from configured locations.
+
+Plug your phone to the computer using an USB cable and obtain the Vendor ID of the phone:
+
+```
+$ lsusb
+Bus 001 Device 007: ID 05c6:f003 Qualcomm, Inc. Nokia 8110 4G
+                       ^^^^
+```
+
+In our case, the Qualcomm-based Nokia 8110 4G has the Vendor ID of `05c6`.
+
+Open `/etc/udev/rules.d/51-android.rules` in your preferred text editor **_as root_**. Append this line, replace `05c6` with the Vendor ID you got above:
+
+```
+SUBSYSTEM=="usb", ATTR{idVendor}=="05c6", MODE="0664", GROUP="plugdev"
+```
+
+Execute this command **_as root_** to make `51-android.rules` read-only for all users on the system:
+
+```
+$ sudo chmod a+r /etc/udev/rules.d/51-android.rules
+```
+
+Now, no longer as root, create `~/.android/adb_usb.ini` in your HOME directory. Open it using your preferred text editor and put the obtained Vendor ID value in HEX: `0xABCD`, whereas `ABCD` is Vendor ID
+
+Re-run `adb devices`.
+
+# Other means of sideloading
 
 - KaiOS RunTime (Linux): official developing environment for KaiOS 2.5 made by KaiOS Technologies. To download and set up KaiOSRT on Ubuntu, type these commands one-by-one in Terminal:
 
