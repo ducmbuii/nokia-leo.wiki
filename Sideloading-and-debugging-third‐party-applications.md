@@ -199,17 +199,17 @@ Dedicated to those adrenaline-fueled who want to complicate their lives.
 
 For security reasons, if you want to plug in your phone for debugging only and without USB Storage on, which would grant your computer access to the phone's internal storage, you will need to set `udev` rules to grant `plugdev` read-write access to the socket on your phone.
 
-Install `wget` and `coreutils` if they're not already installed, then download and install `51-android.rules` by typing:
+Initialise `udev` rules by installing `android-sdk-platform-tools-common` on Debian and Ubuntu, or `android-tools` (`android-tools-git` on AUR) on Arch-based distros. Otherwise, you can also install `wget` and `coreutils` if they're not already installed, then manually download and install `51-android.rules` by typing:
 
-```
+```console
 $ wget -S -O - https://raw.githubusercontent.com/cm-b2g/B2G/1230463/tools/51-android.rules | sudo tee >/dev/null /etc/udev/rules.d/51-android.rules; sudo udevadm control --reload-rules
 ```
 
-`wget` will fetch a list of `udev` rules from the cm-b2g/B2G repository, then pass the result to `tee` which will write the content onto `/etc/udev/rules.d/51-android.rules` without displaying any output in Terminal, and `udevadm` will then reload the rules from configured locations.
+`wget` will fetch a list of `udev` rules from cm-b2g/B2G, then pass the result to `tee` which will write the content onto `/etc/udev/rules.d/51-android.rules` without displaying any output in Terminal, and `udevadm` will then reload the rules from configured locations.
 
 Plug your phone to the computer using an USB cable and obtain the Vendor ID of the phone:
 
-```
+```console
 $ lsusb
 Bus 001 Device 007: ID 05c6:f003 Qualcomm, Inc. Nokia 8110 4G
                        ^^^^
@@ -217,21 +217,27 @@ Bus 001 Device 007: ID 05c6:f003 Qualcomm, Inc. Nokia 8110 4G
 
 In our case, the Qualcomm-based Nokia 8110 4G has the Vendor ID of `05c6`.
 
-Open `/etc/udev/rules.d/51-android.rules` in your preferred text editor **_as root_**. Append this line, replace `05c6` with the Vendor ID you got above:
+Open `/etc/udev/rules.d/51-android.rules` in your preferred text editor with root privileges. Append this line, replace `05c6` with the Vendor ID you got above:
 
 ```
 SUBSYSTEM=="usb", ATTR{idVendor}=="05c6", MODE="0664", GROUP="plugdev"
 ```
 
-Execute this command **_as root_** to make `51-android.rules` read-only for all users on the system:
+This will allow read-write access to the USB device with vendor ID `05c6` for the system and users in the `plugdev` group, and read-only access for others (`rw-rw-r--`).
+
+Execute this command as root to make `51-android.rules` read-only for all users on the system:
 
 ```
-$ sudo chmod a+r /etc/udev/rules.d/51-android.rules
+# chmod a+r /etc/udev/rules.d/51-android.rules
 ```
 
-Now, no longer as root, create `~/.android/adb_usb.ini` in your HOME directory. Open it using your preferred text editor and put the obtained Vendor ID value in HEX: `0xABCD`, whereas `ABCD` is Vendor ID
+Now, create `~/.android/adb_usb.ini` in your HOME directory. Open it using your preferred text editor and put the obtained Vendor ID value in HEX: `0xABCD`, whereas `ABCD` is Vendor ID.
 
-Re-run `adb devices`.
+```console
+$ echo "0x05c6" > ~/.android/adb_usb.ini
+```
+
+Finally, re-run `adb devices`.
 
 # Other means of sideloading
 
