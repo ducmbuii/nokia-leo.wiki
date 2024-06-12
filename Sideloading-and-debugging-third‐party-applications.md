@@ -1,13 +1,23 @@
-As with many other KaiOS 2.5.4 devices, the 6300 4G is classified as debug-enabled: this means that you can install and debug apps from outside sources as you wish. However, this comes with a few caveats: you cannot install apps with 'forbidden' permissions (`embed-apps`, `embed-widgets` and `engmode-extension`, such as Wallace Toolbox), or debug apps that come with the phone using WebIDE's DevTools; although you can check the global warnings and errors with `adb logcat`.
+As with other KaiOS 2.5.4 devices, the Nokia 6300 4G is classified as debug-enabled; you can install and debug any apps from outside sources as you wish. This comes with a few caveats: you cannot install apps with 'forbidden' permissions (`embed-apps`, `embed-widgets` and `engmode-extension`, such as Wallace Toolbox), or debug apps that come with the phone using DevTools.
 
-**Do note that OmniSD, one method used for on-device sideloading, plus many Gerda-related apps do NOT work on this phone.** They require the `navigator.mozApps.mgmt.import` API that has been removed from KaiOS 2.5.2.2. However, the Privileged factory reset feature that could be used on KaiOS 2.5.2 and older can now be activated after permanent rooting to gain privileged userspace session.
+Developers, nevertheless, can debug system information and see warnings and errors outside their apps with `adb logcat`.
+
+To turn on debugging mode on the 6300 4G, dial `*#*#33284#*#*`. You should see a bug icon in the status bar letting you know ~~your phone has bugs inside~~ you’re in debugging mode, and you're good to go. You can also switch to ADB and DevTools access under Debugger in [the hidden Developer menu](https://w2d.bananahackers.net).
+
+Dial the code again to exit debugging mode.
+
+Do note that on-device sideloading OmniSD, plus many Gerda-related apps which require the `navigator.mozApps.mgmt.import` API that has been removed from KaiOS 2.5.2.2, will no longer work on this phone. OmniSD's Privileged factory reset feature, however, can be used after permanent rooting to gain privileged userspace session.
 
 # ADB and WebIDE
 
 > [!NOTE]
->- This guide is only applicable on debug-enabled KaiOS 2.5 devices, and is no longer relevant for recent versions. In 2021, Mozilla partnered with KaiOS Technologies to "modernize the old Boot2Gecko codebase to run atop a modern Gecko so that it can be used by KaiOS as a basis for their future phones"[^1], and redesigned WebIDE in the process (currently included in Firefox Developer Edition). For debug-enabled KaiOS 3 devices, follow the instructions on using KaiOS’s in-house `appscmd` on [the official Developer Portal](https://developer.kaiostech.com/docs/sfp-3.0/getting-started/env-setup/os-env-setup).
->- Before proceeding, make sure that your phone is debug-enabled, or you have taken steps to enable debugging capability on your phone. To check if your phone is debug-enabled, go to [Devices page on BananaHackers Wiki](https://wiki.bananahackers.net/devices).
->- **Be careful when installing apps from unknown sources**; it's never a bad practice to proof-read their source code. While there are certain security practices, such as prohibiting installing apps with `engmode-extension` permission, KaiOS is still prone to malicious code[^2] [^3] which can result in performance degradation, data loss or worse.
+> This guide is only applicable on debug-enabled KaiOS 2.5 devices, and is no longer relevant for recent versions. In 2021, Mozilla partnered with KaiOS Technologies to "modernize the old Boot2Gecko codebase to run atop a modern Gecko so that it can be used by KaiOS as a basis for their future phones"[^1], and redesigned WebIDE in the process (currently included in Firefox Developer Edition).
+> 
+> For debug-enabled KaiOS 3 devices, follow the instructions on using KaiOS’s in-house `appscmd` on [the official Developer Portal](https://developer.kaiostech.com/docs/sfp-3.0/getting-started/env-setup/os-env-setup).
+>
+> Before proceeding, make sure that your phone is debug-enabled, or you have taken steps to enable debugging capability on your phone. To check if your phone is debug-enabled, go to [Devices page on BananaHackers Wiki](https://wiki.bananahackers.net/devices).
+>
+> **Be careful when installing apps from unknown sources**; it's never a bad practice to proof-read their source code. While there are certain security practices, such as prohibiting installing apps with `engmode-extension` permission, KaiOS is still prone to malicious code[^2] [^3] which can result in performance degradation, data loss or worse.
 
 *Not to be confused with [jailbreaking](https://en.wikipedia.org/wiki/IOS_jailbreaking) on iOS devices, which is the act of using exploits to gain elevated permissions and bypass Apple's security restrictions on their devices.*
 
@@ -20,12 +30,6 @@ While KaiOS and Firefox OS are not directly based on Android and you cannot inst
 Meanwhile, WebIDE, short for Web Integrated Development Environment, allows you to create, edit, run and debug web applications on Firefox OS (and later KaiOS) devices and simulators. It's built on the former Firefox OS App Manager[^5] but with additional functions such as a code editor, boilerplate code templates and manifest validation, and includes Firefox debugging tools. With it, you can also connect your browser to one or multiple "runtimes" where you can manage app installation.
 
 We'll refer to this guide as the main, officially supported method of installing third-party apps onto your KaiOS phone, for the sake of simplicity. Other methods, such as Luxferre's CLI `gdeploy`, are also available.
-
-[^1]: https://wiki.mozilla.org/KaiOS
-[^2]: https://www.reddit.com/r/KaiOS/comments/1d0iur3/security_analysis_of_the_kaios_feature_phone/ "Note: Fabrice Desré, former Chief Architect of KaiOS Technologies, confirmed that there are factual errors in the report i.e. apps are handled in their own processes rather than in the same runtime, and that the research team never contacted KaiOS."
-[^3]: https://research.nccgroup.com/2020/08/24/whitepaper-exploring-the-security-of-kaios-mobile-applications/
-[^4]: https://kaios.dev/2024/03/kaios-system-properties/
-[^5]: https://www.infoq.com/news/2014/06/webide/
 
 ## What we need
 
@@ -45,6 +49,7 @@ We'll refer to this guide as the main, officially supported method of installing
     - Debian/Ubuntu: `sudo apt-get install adb`
     - [Fedora](https://packages.fedoraproject.org/pkgs/android-tools/android-tools): `sudo dnf install android-tools`
     - [Arch](https://archlinux.org/packages/extra/x86_64/android-tools)/Manjaro: `sudo pacman -S android-tools`
+    - Termux (terminal emulator on Android): `pkg install android-tools`
     - tip: If you download the SDK from Android Developers' website, [include the extracted ADB folder in PATH for quick access](https://gist.github.com/nex3/c395b2f8fd4b02068be37c961301caa7). This will be handled for you if you've installed ADB via package manager.
 - Mozilla got rid of the old WebIDE since Firefox 59, so we'll have to install an older version of Firefox:
     - [Waterfox Classic](https://classic.waterfox.net): the most recently maintained browser which still has old WebIDE
@@ -79,7 +84,34 @@ List of devices attached
 
 ### Connect to ADB over Wi-Fi
 
-If you happen to be on the go without any USB cables, it is possible to connect to your phone over Wi-Fi for debugging as well, although the connection will be less reliable and apps may take a longer time to be installed. (WIP)
+*I was not able to get this to work. Proceed with caution.*
+
+If you are in a rush and wish to connect to your phone wirelessly, turn on Wi-Fi on your phone, set the TCP/IP socket on the phone to 5555:
+
+```console
+$ adb tcpip 5555
+restarting in TCP mode port: 5555
+```
+
+Disconnect the USB cable, wait a moment, then run:
+
+```console
+$ adb connect 192.168.1.14:5555
+connected to 192.168.1.14:5555
+
+$ adb devices
+List of devices attached
+192.168.1.14:5555       device
+
+$ adb forward tcp:6000 localfilesystem:/data/local/debugger-socket
+6000
+```
+
+Replace `192.168.1.14` with your phone's IP address assigned by your local network—the same network your computer is on.
+
+You can find your phone's local IP address (192.168.1.x) by going to Settings, Network & Connectivity, Wi-Fi, Available networks, click on the connected Wi-Fi access point and look under IP address; or download N4NO’s [My IP Address](https://www.kaiostech.com/store/apps/?bundle_id=com.n4no.myipaddress) from KaiStore.
+
+It's also possible to connect to your phone entirely without an USB cable, though the connection will be less reliable. See [Connect to ADB wirelessly on Launch hidden settings](https://bmndc.github.io/nokia-leo/w2d#connect-to-adb-wirelessly) page for more details.
 
 ## Set up & connect to WebIDE
 
@@ -120,12 +152,19 @@ Once you get the app loaded with no errors, press the triangle Install and Run i
 
 *Feel free to ignore this warning: "app submission to the Marketplace requires a [size in px] icon". if you were to upload your apps to the Firefox Marketplace, a 128px icon is required to display your app in the splash screen. While KaiStore also requires app icons to be in certain sizes, a 128px icon is no longer necessary, only 56px and 112px.[^6] You can get rid of this error by including a 128px icon in the app's manifest.*
 
+[^1]: https://wiki.mozilla.org/KaiOS
+[^2]: https://www.reddit.com/r/KaiOS/comments/1d0iur3/security_analysis_of_the_kaios_feature_phone/ "Note: Fabrice Desré, former Chief Architect of KaiOS Technologies, confirmed that there are factual errors in the report i.e. apps are handled in their own processes rather than in the same runtime, and that the research team never contacted KaiOS."
+[^3]: https://research.nccgroup.com/2020/08/24/whitepaper-exploring-the-security-of-kaios-mobile-applications/
+[^4]: https://kaios.dev/2024/03/kaios-system-properties/
+[^5]: https://www.infoq.com/news/2014/06/webide/
 [^6]: https://developer.kaiostech.com/docs/distribution/submission-guideline/
 
 # gdeploy
+
 `gdeploy` is a small cross-platform command-line utility developed by Luxferre as an alternative to the graphical WebIDE, and can even be used as NodeJS module/library. According to Luxferre, 'it uses the same `firefox-client` backend but has much simpler architecture for application management'.
 
 For Windows 10 version 1709 and later, type these commands one by one into Command Prompt, with [DIR_PATH] replaced by the extracted folder directory of the app you want to install (see step 8 above):
+
 ```console
 winget install Git.Git
 winget install OpenJS.NodeJS.LTS
@@ -140,7 +179,9 @@ cd ..\gdeploy\
 npm i && npm link
 gdeploy install [DIR_PATH]
 ```
+
 For macOS and Linux, if you have Homebrew installed as a package manager:
+
 ```console
 brew install git node android-platform-tools
 cd ~/Desktop
@@ -151,8 +192,11 @@ cd gdeploy
 npm i && npm link
 gdeploy install [DIR_PATH]
 ```
+
 **Other means of sideloading**
+
 - KaiOS RunTime (Linux): official developing environment for KaiOS 2.5 made by KaiOS Technologies. To download and set up KaiOSRT on Ubuntu, type these commands one-by-one in Terminal:
+
 ```console
 wget https://s3.amazonaws.com/kaicloudsimulatordl/developer-portal/simulator/Kaiosrt_ubuntu.tar.bz2
 tar -axvf Kaiosrt_ubuntu.tar.bz2
@@ -161,7 +205,9 @@ tar -axvf kaiosrt-v2.5.en-US.linux-x86_64.tar.bz2
 cd kaiosrt
 ./kaiosrt
 ```
+
 *It's also possible to get KaiOSRT to work on Windows 10 and later using Windows Subsystem for Linux (WSLg). [See this video on YouTube for action](https://youtu.be/eg2SOCTMxYU).*
+
 - [Make KaiOS Install](https://github.com/jkelol111/make-kaios-install): another command-line tool to install apps using KaiOS's remote debugging protocol.
 
 > To remove unwanted apps from the phone, you can use [this fork of Luxferre's AppBuster](https://github.com/minhduc-bui1/AppBuster) which lets you disable any apps you don't need and enable them again if you want.
