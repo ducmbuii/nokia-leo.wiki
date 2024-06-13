@@ -120,7 +120,11 @@ Download and install either the latest version of Waterfox Classic, Firefox 59/E
 
 ![](https://raw.githubusercontent.com/bmndc/nokia-leo/docs/assets/images/webide/waterfox-download.png)
 
-Open the browser and press <kbd>Alt</kbd> to show the menu bar, then select Tools, Web Developer, WebIDE (or press its shortcut: <kbd>Shift</kbd> + <kbd>F8</kbd>) to open WebIDE.
+Open the browser and press <kbd>Alt</kbd> to show the menu bar, then select Tools, Web Developer, WebIDE (or press its shortcut: <kbd>Shift</kbd> + <kbd>F8</kbd>) to open WebIDE. *Tip from LiarOnce: Execute this command to open WebIDE without having to start Waterfox Classic beforehand:*
+
+```console
+waterfox.exe -chrome chrome://webide/content/webide.xul
+```
 
 <p align="center"><img src="https://raw.githubusercontent.com/bmndc/nokia-leo/docs/assets/images/webide/waterfox-menu.png"></p>
 
@@ -235,7 +239,7 @@ $ echo "0x05c6" > ~/.android/adb_usb.ini
 
 Finally, re-run `adb devices`.
 
-> jkelol111's [Make KaiOS Install](https://github.com/jkelol111/make-kaios-install) is another command-line tool to install apps using KaiOS's remote debugging protocol. Instructions on using this tool can be found on the repository's README.
+> jkelol111's [Make KaiOS Install] is another command-line tool to install apps using KaiOS's remote debugging protocol. Instructions on using this tool can be found on the repository's README.
 
 **References used for this page**
 
@@ -274,3 +278,4 @@ Finally, re-run `adb devices`.
 [Connect to ADB wirelessly on Launch hidden settings]: https://bmndc.github.io/nokia-leo/w2d#connect-to-adb-wirelessly
 [BananaHackers Store]: https://store.bananahackers.net
 [only 56px and 112px]: https://developer.kaiostech.com/docs/distribution/submission-guideline/
+[Make KaiOS Install]: https://github.com/jkelol111/make-kaios-install
