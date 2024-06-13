@@ -85,6 +85,8 @@ List of devices attached
 
 <details markdown="block"><summary>Connect to ADB over Wi-Fi</summary>
 
+---
+
 *I was not able to get this to work. Proceed with caution.*
 
 If you are in a rush and wish to connect to your phone wirelessly, turn on Wi-Fi on your phone, set the TCP/IP socket on the phone to 5555:
@@ -113,6 +115,8 @@ Replace `192.168.1.14` with your phone's IP address assigned by local network—
 You can find your phone's local IP address (192.168.1.x) by going to Settings, Network & Connectivity, Wi-Fi, Available networks, click on the connected Wi-Fi access point and look under IP address; or download N4NO’s [My IP Address] from KaiStore.
 
 It's also possible to connect to your phone entirely without an USB cable, though the connection will be less reliable. See [Connect to ADB wirelessly on Launch hidden settings] page for more details.
+
+---
 
 </details>
 
