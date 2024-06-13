@@ -50,7 +50,7 @@ We'll refer to this guide as the main, officially supported method of installing
     - [Fedora]: `sudo dnf install android-tools`
     - [Arch]/Manjaro: `sudo pacman -S android-tools`
     - Termux (terminal emulator on Android): `pkg install android-tools`
-    - *tip: If you download the SDK from Android Developers' website, [include the extracted ADB folder in PATH for quick access]. This will be handled for you if you've installed ADB via package manager.*
+    - *tip: If you download the SDK from Android Developers' website, [include the extracted folder in PATH for quick access]. This would be handled for you if you installed ADB via package manager.*
 - Mozilla got rid of the old WebIDE since Firefox 59, so we'll have to install an older version of Firefox:
     - [Waterfox Classic]: the most recently maintained browser which still has old WebIDE
     - [Pale Moon 28.6.1](https://archive.palemoon.org/palemoon/28.x/28.6.1/) (Windows/Linux): a popular fork of Firefox with older user interface, legacy Firefox add-on support and always runs in single-process mode.
@@ -273,7 +273,7 @@ Finally, re-run `adb devices`.
 [macOS (Homebrew)]: https://formulae.brew.sh/cask/android-platform-tools
 [Fedora]: https://packages.fedoraproject.org/pkgs/android-tools/android-tools
 [Arch]: https://archlinux.org/packages/extra/x86_64/android-tools
-[include the extracted ADB folder in PATH for quick access]: https://gist.github.com/nex3/c395b2f8fd4b02068be37c961301caa7
+[include the extracted folder in PATH for quick access]: https://gist.github.com/nex3/c395b2f8fd4b02068be37c961301caa7
 [Waterfox Classic]: https://classic.waterfox.net
 [Pale Moon 28.6.1]: https://archive.palemoon.org/palemoon/28.x/28.6.1/
 [KaiOS RunTime]: https://s3.amazonaws.com/kaicloudsimulatordl/developer-portal/simulator/Kaiosrt_ubuntu.tar.bz2

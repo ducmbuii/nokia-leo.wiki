@@ -1,0 +1,148 @@
+{
+  "main": {
+    "id": "0d73cce52cb0c479",
+    "type": "split",
+    "children": [
+      {
+        "id": "f2d64e9f2cb30610",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "8d9f43052c42c752",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Sideloading-and-debugging-third‐party-applications.md",
+                "mode": "preview",
+                "source": false
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "b92428b55688679d",
+    "type": "mobile-drawer",
+    "children": [
+      {
+        "id": "315e840e2b2779a1",
+        "type": "leaf",
+        "state": {
+          "type": "file-explorer",
+          "state": {
+            "sortOrder": "alphabetical"
+          }
+        }
+      },
+      {
+        "id": "f96658c8e73c755f",
+        "type": "leaf",
+        "state": {
+          "type": "search",
+          "state": {
+            "query": "",
+            "matchingCase": false,
+            "explainSearch": false,
+            "collapseAll": false,
+            "extraContext": false,
+            "sortOrder": "alphabetical"
+          }
+        }
+      },
+      {
+        "id": "b4135456c75d6dfc",
+        "type": "leaf",
+        "state": {
+          "type": "tag",
+          "state": {
+            "sortOrder": "frequency",
+            "useHierarchy": true
+          }
+        }
+      },
+      {
+        "id": "8b444bfec8eaba5c",
+        "type": "leaf",
+        "state": {
+          "type": "bookmarks",
+          "state": {}
+        }
+      }
+    ],
+    "currentTab": 0
+  },
+  "right": {
+    "id": "e8a48bb52d741a70",
+    "type": "mobile-drawer",
+    "children": [
+      {
+        "id": "61fade79f76b7893",
+        "type": "leaf",
+        "state": {
+          "type": "backlink",
+          "state": {
+            "file": "Sideloading-and-debugging-third‐party-applications.md",
+            "collapseAll": false,
+            "extraContext": false,
+            "sortOrder": "alphabetical",
+            "showSearch": false,
+            "searchQuery": "",
+            "backlinkCollapsed": false,
+            "unlinkedCollapsed": true
+          }
+        }
+      },
+      {
+        "id": "f46a2919e2b5ccef",
+        "type": "leaf",
+        "state": {
+          "type": "outgoing-link",
+          "state": {
+            "file": "Sideloading-and-debugging-third‐party-applications.md",
+            "linksCollapsed": false,
+            "unlinkedCollapsed": true
+          }
+        }
+      },
+      {
+        "id": "e8c79b4d0edc70fd",
+        "type": "leaf",
+        "state": {
+          "type": "outline",
+          "state": {
+            "file": "Sideloading-and-debugging-third‐party-applications.md"
+          }
+        }
+      }
+    ],
+    "currentTab": 0
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false
+    }
+  },
+  "active": "8d9f43052c42c752",
+  "lastOpenFiles": [
+    "Removing-pre‐installed-apps.md",
+    "ROOT:-Patching-the-boot-partition-(non‐US-only).md",
+    "Backup.md",
+    "Special-boot-modes.md",
+    "Sideloading-and-debugging-third‐party-applications.md",
+    "postmarketOS.md",
+    "3.-Known-issues.md",
+    "Tiếng-Việt.md",
+    "_Footer.md",
+    "Home.md",
+    "Expanding-RAM-with-swapfile.md"
+  ]
+}
