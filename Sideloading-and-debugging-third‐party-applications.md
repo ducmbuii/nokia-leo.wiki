@@ -120,11 +120,13 @@ Download and install either the latest version of Waterfox Classic, Firefox 59/E
 
 ![](https://raw.githubusercontent.com/bmndc/nokia-leo/docs/assets/images/webide/waterfox-download.png)
 
-Open the browser and press <kbd>Alt</kbd> to show the menu bar, then select Tools, Web Developer, WebIDE (or press its shortcut: <kbd>Shift</kbd> + <kbd>F8</kbd>) to open WebIDE. *Tip from LiarOnce: Execute this command to open WebIDE without having to start Waterfox Classic beforehand:*
+Open the browser and press <kbd>Alt</kbd> to show the menu bar, then select Tools, Web Developer, WebIDE (or press <kbd>Shift</kbd> + <kbd>F8</kbd>).
 
-```console
-waterfox.exe -chrome chrome://webide/content/webide.xul
-```
+> [!TIP]
+> Execute this command to open WebIDE without having to start Waterfox Classic beforehand:
+> ```console
+> waterfox.exe -chrome chrome://webide/content/webide.xul
+> ```
 
 <p align="center"><img src="https://raw.githubusercontent.com/bmndc/nokia-leo/docs/assets/images/webide/waterfox-menu.png"></p>
 
