@@ -39,7 +39,11 @@ Reboot the phone for the changes to take effect.
 | name | type | default | description | ref |
 | ---- | ---- | ------- | ----------- | --- |
 | `network.proxy.type` | Integer | 2 | 0: no proxy<br>1: manual proxy configuration<br>2: automatic proxy configuration<br>4: auto-detect proxy settings<br>5: use system proxy settings | [c] |
-| `network.proxy.autoconfig_url` | String | `data:text/plain,function FindProxyForURL(url, host) { if (shExpMatch(host, 'localhost') \|\| shExpMatch(host, '127.0.0.1')) { return 'DIRECT'; } return 'DIRECT'; }` | Points to a central PAC file which you can use to flexibly set up proxy or administer proxy settings for a network or organization | [d] |
+| `network.proxy.autoconfig_url` | String | *(see below)* | Points to a central PAC file which you can use to flexibly set up proxy or administer proxy settings for a network or organization | [d] |
+
+```
+data:text/plain,function FindProxyForURL(url, host) { if (shExpMatch(host, 'localhost') \|\| shExpMatch(host, '127.0.0.1')) { return 'DIRECT'; } return 'DIRECT'; }
+```
 
 [a]: https://kb.mozillazine.org/Network.proxy.(protocol)_port
 [b]: https://kb.mozillazine.org/Network.proxy.no_proxies_on
