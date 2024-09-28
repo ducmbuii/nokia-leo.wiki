@@ -1,8 +1,6 @@
-On the 6300 4G, you need to permanently root your phone by patching the boot partition and remove the value of `devtools.apps.forbidden-permissions` Device Preferences flag prior to sideloading Wallace Toolbox.
+Phone manufacturers often include apps with advertisements or free trials in KaiOS to gain profit from these low-cost devices. As such, uninstalling those "bloatwares" is a common practice for many people.
 
-To keep the cost of your phone down, manufacturers often pre-install apps and games which are bundled with advertisements or demo, after which you are required to pay for the full game. We, however, expect feature phones to be minimal, not to disrupt our lives. Ultimately, removing pre-installed apps, or "bloatwares", is a part of setting up a new phone for many people.
-
-This guide will introduce you to many methods of disabling, and essentially removing apps from your phone, from the safest to the most extreme way of doing so. This assumes you have a debug-enabled KaiOS 2.5 phone and learned [[how to sideload and deploy third-party apps on KaiOS devices|Sideloading-and-debugging-third‐party-applications]].
+Before you start, make sure you have [a debug-enabled KaiOS 2.5 phone](https://wiki.bananahackers.net/devices), and that you have learned [how to sideload apps on KaiOS devices](https://wiki.bananahackers.net/development/webide).
 
 # AppBuster
 
