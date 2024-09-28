@@ -1,6 +1,6 @@
 Phone manufacturers often include apps with advertisements or free trials in KaiOS to gain profit from these low-cost devices. As such, uninstalling those "bloatwares" is a common practice for many people.
 
-Before you start, make sure you have [a debug-enabled KaiOS 2.5 phone](https://wiki.bananahackers.net/devices), and that you have learned [how to sideload apps on KaiOS devices](https://wiki.bananahackers.net/development/webide).
+Before you start, make sure you have [a debug-enabled KaiOS 2.5 phone](https://wiki.bananahackers.net/devices), and that you have learned [how to sideload apps](https://wiki.bananahackers.net/development/webide).
 
 # AppBuster
 
@@ -8,9 +8,9 @@ Before you start, make sure you have [a debug-enabled KaiOS 2.5 phone](https://w
 > 
 > Changes are only made on /userdata, thus does not affect OTA updates and can be undone with a factory reset.
 > 
-> To start, [download AppBuster as a ZIP package](https://github.com/bmndc/AppBuster/archive/refs/heads/main.zip) and sideload on your phone. Once the app opens, use the Up/Down D-Pad key to navigate through the list of apps, and press the number keys associated with ones that you want to hide. They will then be striked-through.
+> To start, [download AppBuster as a ZIP package](https://github.com/bmndc/AppBuster/archive/refs/heads/main.zip) and sideload on your phone. Once the app opens, use the Up/Down D-Pad key to navigate through the list of apps, and press the number keys associated with ones that you want to hide.
 > 
-> Press # to apply, follow the prompt and reboot your device by holding down the Power key. On KaiOS 2.5.3 and later, you can do a Deep memory cleaning which restarts B2G and results in the same effect.
+> Press # to apply, follow the prompt and reboot your device by holding down the Power key. On KaiOS 2.5.3 and later, you can do a Deep Memory Cleaning which restarts B2G and results in the same effect.
 > 
 > To re-enable the apps, repeat the instructions but remove the strikes.
 
