@@ -21,8 +21,10 @@ Open Device Preferences in the right sidebar, search and fill in these keys:
 
 | name | type | default | description | ref |
 | ---- | ---- | ------- | ----------- | --- |
-| `network.proxy.socks` | String | "" | Host address of the proxy server, e.g. `192.168.1.25` |  |
-| `network.proxy.socks_port` | Integer | 0 | Port number of the proxy server, e.g. `8080` | [a] |
+| `network.proxy.(protocol)` | String | "" | Host address of the proxy server, e.g. `192.168.1.25` |  |
+| `network.proxy.(protocol)_port` | Integer | 0 | Port number of the proxy server, e.g. `8080` | [a] |
+
+On KaiOS, proxy protocol can be either `http`, `ftp`, `socks` or `ssl`. When I used `mitmproxy` to monitor the Internet traffic over SOCKS5, I set `network.proxy.socks` to my computer's IPv4 address on the local network, and `network.proxy.socks_port` to whatever port `mitmproxy` opened, 8080 by default.
 
 Reboot the phone for the changes to take effect.
 
