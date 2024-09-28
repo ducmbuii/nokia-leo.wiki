@@ -1,0 +1,47 @@
+KaiOS has basic support for setting up connection to a proxy server, but there's no user interface to do so on the phone itself; you must modify some Device Preferences flags by hand. Before you start, make sure you have [a debug-enabled KaiOS 2.5 phone](https://wiki.bananahackers.net/devices) with debugging mode turned on, and that you have set up [ADB and WebIDE](https://wiki.bananahackers.net/development/webide).
+
+## For Browser app only (`system.gaiamobile.org`)
+
+Connect your phone to WebIDE if you haven't done so, and sideload [CrossTweak](https://gitlab.com/suborg/crosstweak) or [Wallace Toolbox](https://gitlab.com/suborg/wallace-toolbox). In the main menu, press 8 to configure the host address and port number, which the app will validate for you. Press 7 to turn the connection on or off.
+
+Alternatively, open Device Preferences in the right sidebar, and search for these keys. If they don't exist, create them with the appropriate types:
+
+| name | type | default | description |
+| ---- | ---- | ------- | ----------- |
+| `network.proxy.browsing.enabled` | Boolean | N/A | Turn proxy connection on or off |
+| `network.proxy.browsing.host` | String | N/A | Host address of the proxy server, e.g. `192.168.1.25` |
+| `network.proxy.browsing.port` | Integer | N/A | Port number of the proxy server, e.g. `8080` |
+| `network.proxy.browsing.app_origins` | String | `app://system.gaiamobile.org` | Config which apps can use this proxy; `app` URIs are separated by commas | 
+
+A proxy connection should start up immediately without you having to reboot your phone.
+
+## For all apps (system-wide)
+
+Open Device Preferences in the right sidebar, search and fill in these keys:
+
+| name | type | default | description | ref |
+| ---- | ---- | ------- | ----------- | --- |
+| `network.proxy.socks` | String | "" | Host address of the proxy server, e.g. `192.168.1.25` |  |
+| `network.proxy.socks_port` | Integer | 0 | Port number of the proxy server, e.g. `8080` | [a] |
+
+Reboot the phone for the changes to take effect.
+
+## Configuration
+
+### Domain whitelist
+
+| name | type | default | description | ref |
+| ---- | ---- | ------- | ----------- | --- |
+| `network.proxy.no_proxies_on` | String | `localhost, 127.0.0.1` | Domains and addresses to connect directly instead of through proxy; separated by commas | [b] |
+
+### Automatic proxy configuration
+
+| name | type | default | description | ref |
+| ---- | ---- | ------- | ----------- | --- |
+| `network.proxy.type` | Integer | 2 | 0: no proxy<br>1: manual proxy configuration<br>2: automatic proxy configuration<br>4: auto-detect proxy settings<br>5: use system proxy settings | [c] |
+| `network.proxy.autoconfig_url` | String | `data:text/plain,function FindProxyForURL(url, host) { if (shExpMatch(host, 'localhost') \|\| shExpMatch(host, '127.0.0.1')) { return 'DIRECT'; } return 'DIRECT'; }` | Points to a central PAC file which you can use to flexibly set up proxy or administer proxy settings for a network or organization | [d] |
+
+[a]: https://kb.mozillazine.org/Network.proxy.(protocol)_port
+[b]: https://kb.mozillazine.org/Network.proxy.no_proxies_on
+[c]: https://kb.mozillazine.org/Network.proxy.type
+[d]: https://kb.mozillazine.org/Network.proxy.autoconfig_url
