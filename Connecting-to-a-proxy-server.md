@@ -44,7 +44,7 @@ Once you're done, reboot the phone (or restart B2G by doing a Deep Memory Cleani
 | `network.proxy.autoconfig_url` | String | *(see below)* | Points to a central PAC file which you can use to flexibly set up proxy or administer proxy settings for a network or organization | [d] |
 
 ```
-data:text/plain,function FindProxyForURL(url, host) { if (shExpMatch(host, 'localhost') \|\| shExpMatch(host, '127.0.0.1')) { return 'DIRECT'; } return 'DIRECT'; }
+data:text/plain,function FindProxyForURL(url, host) { if (shExpMatch(host, 'localhost') || shExpMatch(host, '127.0.0.1')) { return 'DIRECT'; } return 'DIRECT'; }
 ```
 
 [a]: https://kb.mozillazine.org/Network.proxy.(protocol)_port
