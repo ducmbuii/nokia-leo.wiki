@@ -1,7 +1,5 @@
 KaiOS has basic support for setting up connection to a proxy server, but there's no user interface to do so on the phone itself; you must modify some Device Preferences flags by hand. Before you start, make sure you have [a debug-enabled KaiOS 2.5 phone](https://wiki.bananahackers.net/devices) with debugging mode turned on, and that you have set up [ADB and WebIDE](https://wiki.bananahackers.net/development/webide).
 
-![Device Preferences in Firefox WebIDE](https://raw.githubusercontent.com/bmndc/nokia-leo/refs/heads/docs/assets/images/proxy.png)
-
 ## For Browser app only (`system.gaiamobile.org`)
 
 Connect your phone to WebIDE if you haven't done so, and sideload [CrossTweak](https://gitlab.com/suborg/crosstweak) or [Wallace Toolbox](https://gitlab.com/suborg/wallace-toolbox). In the main menu, press 8 to configure the host address and port number, which the app will validate for you. Press 7 to turn the connection on or off.
@@ -46,6 +44,8 @@ Reboot the phone for the changes to take effect.
 ```
 data:text/plain,function FindProxyForURL(url, host) { if (shExpMatch(host, 'localhost') \|\| shExpMatch(host, '127.0.0.1')) { return 'DIRECT'; } return 'DIRECT'; }
 ```
+
+![Device Preferences in Firefox WebIDE](https://raw.githubusercontent.com/bmndc/nokia-leo/refs/heads/docs/assets/images/proxy.png)
 
 [a]: https://kb.mozillazine.org/Network.proxy.(protocol)_port
 [b]: https://kb.mozillazine.org/Network.proxy.no_proxies_on
