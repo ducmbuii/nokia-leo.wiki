@@ -4,7 +4,7 @@ KaiOS has basic support for setting up connection to a proxy server, but there's
 
 Connect your phone to WebIDE if you haven't done so, and sideload [CrossTweak](https://gitlab.com/suborg/crosstweak) or [Wallace Toolbox](https://gitlab.com/suborg/wallace-toolbox). In the main menu, press 8 to configure the host address and port number, which the app will validate for you. Press 7 to turn the connection on or off.
 
-Alternatively, open Device Preferences in the right sidebar, and search for these keys. If they don't exist, create them with the appropriate types:
+Alternatively, [open Device Preferences in the right sidebar](https://raw.githubusercontent.com/bmndc/nokia-leo/refs/heads/docs/assets/images/proxy.png), and search for these keys. If they don't exist, create them with the appropriate types:
 
 | name | type | default | description |
 | ---- | ---- | ------- | ----------- |
@@ -17,7 +17,7 @@ A proxy connection should start up immediately without you having to reboot your
 
 ## For all apps (system-wide)
 
-Open Device Preferences in the right sidebar, search and fill in these keys:
+[Open Device Preferences in the right sidebar](https://raw.githubusercontent.com/bmndc/nokia-leo/refs/heads/docs/assets/images/proxy.png), search and fill in these keys:
 
 | name | type | default | description | ref |
 | ---- | ---- | ------- | ----------- | --- |
@@ -46,8 +46,6 @@ Once you're done, reboot the phone (or restart B2G by doing a Deep Memory Cleani
 ```
 data:text/plain,function FindProxyForURL(url, host) { if (shExpMatch(host, 'localhost') \|\| shExpMatch(host, '127.0.0.1')) { return 'DIRECT'; } return 'DIRECT'; }
 ```
-
-![Device Preferences in Firefox WebIDE](https://raw.githubusercontent.com/bmndc/nokia-leo/refs/heads/docs/assets/images/proxy.png)
 
 [a]: https://kb.mozillazine.org/Network.proxy.(protocol)_port
 [b]: https://kb.mozillazine.org/Network.proxy.no_proxies_on
