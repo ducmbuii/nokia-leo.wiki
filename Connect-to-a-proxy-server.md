@@ -2,7 +2,7 @@ KaiOS supports connecting and routing web traffic through a proxy server, which 
 
 Before you start, make sure you have [a debug-enabled KaiOS 2.5 phone](https://wiki.bananahackers.net/devices) with debugging mode turned on, a computer, and that you have [ADB and WebIDE](https://wiki.bananahackers.net/development/webide) ready.
 
-*Note: On the Nokia 6300 4G and 8000 4G, you have to [root your phone](https://github.com/bmndc/nokia-leo/blob/docs/root.md) before you can open the Device Preferences page in WebIDE.*
+Note: On the Nokia 6300 4G and 8000 4G, you have to [root your phone](https://github.com/bmndc/nokia-leo/blob/docs/root.md) before you can open the Device Preferences page in WebIDE.
 
 ## For Browser app only (`system.gaiamobile.org`)
 
