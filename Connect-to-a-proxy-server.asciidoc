@@ -1,12 +1,12 @@
 KaiOS supports connecting and routing web traffic through a proxy server, which can be helpful in some situations.
 
-Before you start, https://wiki.bananahackers.net/devices[check if you have a debug-enabled phone] with debugging mode turned on, and that you have a computer with https://wiki.bananahackers.net/development/webide[ADB and WebIDE] ready. On the 6300 4G and 8000 4G, you may have to https://github.com/bmndc/nokia-leo/blob/docs/root.md[root your phone] before you can open the Device Preferences page in WebIDE.
+Before you start, turn on debugging mode on your phone, and have a computer with https://wiki.bananahackers.net/development/webide[ADB and WebIDE] ready. On the 6300 4G and 8000 4G, you may have to https://github.com/bmndc/nokia-leo/blob/docs/root.md[root your phone] before you can open the Device Preferences page in WebIDE.
 
 == For Browser app only (`system.gaiamobile.org`)
 
-Connect your phone to WebIDE, and sideload https://gitlab.com/suborg/crosstweak[CrossTweak] or https://gitlab.com/suborg/wallace-toolbox[Wallace Toolbox]. In the main menu, press 8 to configure the host address and port number, which the app will validate for you. Press 7 to turn the connection on or off.
+Connect your phone to WebIDE, and sideload either https://gitlab.com/suborg/crosstweak[CrossTweak] or https://gitlab.com/suborg/wallace-toolbox[Wallace Toolbox]. In the main menu, press 8 to configure the host address and port number, which the app will validate for you. Press 7 to turn the connection on or off.
 
-Alternatively, open Device Settings in the right sidebar, and search for these keys. If they don't exist, create them with the appropriate types:
+Alternatively, you can open Device Settings or Device Preferences in the right sidebar, and search for these keys. If they don’t exist, create them with the appropriate types:
 
 |===
 | name | type | default | description
@@ -29,7 +29,7 @@ Alternatively, open Device Settings in the right sidebar, and search for these k
 | `+network.proxy.browsing.app_origins+`
 | String
 | `+app://system.gaiamobile.org+`
-| Config which apps can use this proxy; `app` URIs are separated by commas _(only available under Device Preferences)_
+| Config which apps can use this proxy; `app` URIs are separated by commas _(Device Preferences only)_
 |===
 
 A proxy connection should start up right away without you having to restart your phone.
@@ -54,7 +54,7 @@ https://raw.githubusercontent.com/bmndc/nokia-leo/refs/heads/docs/assets/images/
 | https://kb.mozillazine.org/Network.proxy.(protocol)_port[a]
 |===
 
-On KaiOS, protocol can be either `http`, `ftp`, `socks` or `ssl`.
+Depending on which protocols your proxy server supports, protocol can be either `http`, `ftp`, `socks` or `ssl`.
 
 Once you're done, reboot the phone (or restart B2G by doing a Deep Memory Cleaning) for the changes to take effect.
 
@@ -90,8 +90,8 @@ Once you're done, reboot the phone (or restart B2G by doing a Deep Memory Cleani
 
 | `+network.proxy.autoconfig_url+`
 | String
-| _(see below)_
-| Points to a central PAC file which you can use to administer proxy settings for a network or organization
+| _see below_
+| Points to a central PAC file which you can use to manage proxy settings for a network or organization
 | https://kb.mozillazine.org/Network.proxy.autoconfig_url[d]
 |===
 
