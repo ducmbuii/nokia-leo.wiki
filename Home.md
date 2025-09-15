@@ -1,6 +1,18 @@
 > [!NOTE]
 > A copy of this page can be found on BananaHackers Wiki at https://wiki.bananahackers.net/devices/nokia/nokia-leo.
 
+## Differences between US/CN and international models
+
+North America (US, TA-1324) and Mainland China (CN, TA-1287) versions are customised differently from other 6300 4Gs to comply with local regulations.
+
+TA-1324, approved by the three major US carriers, Verizon, AT&T and T-Mobile, only works on LTE bands 2, 4, 5, 12, 17, 66 and 71. Its modem does not cover global LTE bands (e.g. band 1, 3 and 7), so you may have trouble making or receiving calls and texts overseas. It lacks [band 13], which Verizon primarily uses for VoLTE and coverage in rural area. Other models are also barely compatible with US networks, with only band 5 shared across all; except TA-1307 which also shares LTE band 2 and 4.
+
+On the TA-1324, you can only select English (US), español (US), Français (CA) and Português (BR) as display languages.
+
+On the TA-1287, you cannot set Google as a search engine (Baidu is set as default). WhatsApp, Facebook, YouTube, Google Maps and Google are not pre-installed, though you can get the former two from KaiStore.
+
+Although you can still install third-party apps on TA-1324 as with the other variants, rooting is currently not possible as it is signed with a different PK_HASH signature for EDL handshake. This requires a separate programmer which we don't have in archive. Without root access, you can use [AppBuster] to hide unwanted apps from the application list instead.
+
 ## Secret codes
 
 > [!TIP]
@@ -99,6 +111,7 @@ Source code for B2G, the Linux 4.9 kernel and some libraries licensed under GNU 
 - [Nokia 6300 4G (nokia-leo)] on postmarketOS Wiki
 - [Affe Null's Bananian project repository], a Debian port for KaiOS devices
 
+[AppBuster]: https://github.com/bananahackers/AppBuster
 [International Mobile Equipment Identity numbers]: https://en.wikipedia.org/wiki/International_Mobile_Equipment_Identity
 [Mobile Equipment Identifier numbers]: https://en.wikipedia.org/wiki/Mobile_equipment_identifier
 [Call barring]: https://www.communityphone.org/blogs/call-barring
