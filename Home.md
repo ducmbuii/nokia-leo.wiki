@@ -30,7 +30,7 @@ Kosher is indeed a great way to make your phone truly basic, but HMD already off
 
 _Photo provided by nuxx on r/KaiOS Discord server in October 2021._
 
-## Differences between US/CN and international models
+## Differences between US/CN and international variants
 
 North America (US, TA-1324) and Mainland China (CN, TA-1287) versions are customised differently from other 6300 4Gs to comply with local regulations.
 
