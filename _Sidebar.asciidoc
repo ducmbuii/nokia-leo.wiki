@@ -23,7 +23,7 @@ Dimensions (HWD):: 131.4 &times; 53 &times; 13.7 (mm) +
 5.17 &times; 2.09 &times; 0.54 (in)
 Weight:: With battery: 104.1g (3.67oz)
 Ports::
-* microUSB 2.0 charging & data transferring port
+* USB 2.0 microUSB for charging and data transferring
 * 3.5mm headphone jack
 Battery:: Removable Li-Ion 1500mAh (BL-4XL), 5W wired charging
 KaiOS version:: KaiOS 2.5.4 (CN: KaiOS 2.5.4.1)
