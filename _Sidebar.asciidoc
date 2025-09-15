@@ -25,7 +25,7 @@ Weight:: With battery: 104.1g (3.67oz)
 Ports::
 * microUSB 2.0 charging & data transferring port
 * 3.5mm headphone jack
-Battery:: Removable Li-Ion 1500mAh (BL-4XL) (up to 25 days of 4G standby advertised), 5W wired charging
+Battery:: Removable Li-Ion 1500mAh (BL-4XL), 5W wired charging
 KaiOS version:: KaiOS 2.5.4 (CN: KaiOS 2.5.4.1)
 Kernel version:: 4.9
 VoIP in WhatsApp:: Supported (12.00.17.01 onwards)
