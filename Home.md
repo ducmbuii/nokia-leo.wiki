@@ -111,6 +111,7 @@ Source code for B2G, the Linux 4.9 kernel and some libraries licensed under GNU 
 - [Nokia 6300 4G (nokia-leo)] on postmarketOS Wiki
 - [Affe Null's Bananian project repository], a Debian port for KaiOS devices
 
+[band 13]: https://www.reddit.com/r/verizon/comments/14ro13g/how_important_is_band_13/
 [AppBuster]: https://github.com/bananahackers/AppBuster
 [International Mobile Equipment Identity numbers]: https://en.wikipedia.org/wiki/International_Mobile_Equipment_Identity
 [Mobile Equipment Identifier numbers]: https://en.wikipedia.org/wiki/Mobile_equipment_identifier
