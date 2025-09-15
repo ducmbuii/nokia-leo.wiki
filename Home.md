@@ -1,6 +1,34 @@
 > [!NOTE]
 > A copy of this page can be found on BananaHackers Wiki at https://wiki.bananahackers.net/devices/nokia/nokia-leo.
 
+## Secret codes
+
+> [!TIP]
+> Save these codes as contacts or as Speed Dial entries for quick use later. Dial and press Call to activate a code when it shows in the suggestion list.
+
+- `*#*#33284#*#*` (`*#*#debug#*#*`): Toggle debugging mode, allowing the phone to be debugged over ADB and DevTools. A bug icon will appear in the status bar letting you know debugging mode is on. Debugging mode can also be activated under Settings, Device, Developer, Debugger, ADB and DevTools.
+- `*#06#`: Display the 15-digit [International Mobile Equipment Identity numbers] or IMEI(s) to uniquely identify a cell phone on GSM networks. **Do not modify, delete or show these numbers to anyone else**: invalid or duplicated IMEI(s) will prevent you from receiving cellular signals or even get you into legal trouble.
+- `*#0606#` (TA-1324 only): Display the 14-digit [Mobile Equipment Identifier numbers](https://en.wikipedia.org/wiki/Mobile_equipment_identifier) or MEID(s) to uniquely identify a cell phone on CDMA networks. Note that this only applies to US models; on international models the MEIDs would be invalid (all zeroes) and therefore this code does nothing.
+- `*#0000#`: Display device information, including firmware version, build date, model number, regional variant and CUID.
+- `*#33#` (call): Check the [Call barring] service status from carrier, which is used to block or whitelist calls, whether incoming or outgoing, domestic or international. Requires a 4-digit passcode. To toggle this feature, go to *Settings*, *Network &amp; Connectivity*, *Calling*, *Call barring*.
+- `*#43#` (call): Check the [Call waiting] service status from carrier. To toggle this feature, go to *Settings*, *Network &amp; Connectivity*, *Calling*, *Call waiting*.
+- `*#*#372733#*#*` (`*#*#draped#*#*`): Open KaiOS MMI Test, an internal tool used by OEMs to test the hardware components of a KaiOS device. Tests are done automatically or manually, and include LCD backlight, T9 keyboard, camera, LED flash, RTC, speaker, microphone, vibrator, 3.5mm audio jack, SIM trays, Wi-Fi, Bluetooth, NFC, microSD and microUSB slots.
+  - In the manual speaker test, you may hear some English and Chinese dialog from a female speaker, which transcribes to: *Hello. Please dial 110 for police, 119 for fire, 120 for ambulance, 122 for traffic accidents, and dial area code before 112 for six full obstacles (?).* 110 and 119 are the emergency numbers for police and fire department services in Japan, although the ambulance service is also 119, not 120.
+
+### Codes that don't work
+
+- `*#07#`: Check the `ro.sar.enabled` boolean property, if true check the current SAR level and display SAR-related health and safety information.
+- `*#1219#`: Clear all userspace customizations, presumably for in-store display.
+- `*#091#` (on)/`*#092#` (off): Toggle auto-answering on incoming call. You can also turn this on under Device Settings in WebIDE.
+- `*#2886#` (`*#auto#`): Should also open KaiOS MMI Test interface.
+- `*#8378269#` (`*#testbox#`) **OR** `*#*#2637643#*#*` (`*#*#android#*#*`): Open Testbox engineering menu to test hardware components, this menu can be manually opened using [Luxferre's CrossTweak](https://gitlab.com/suborg/crosstweak).
+- `###2324#` (`###adbg#`): Open a menu which allows toggling Qualcomm diagnostic mode for fixing null/invalid IMEI or baseband via QPST.
+- `*#*#212018#*#*`: Toggle privileged access, including elevated ADB shell access to the phone.
+- `*#7223#` (`*#race#`): Display internal firmware build and boot image versions.
+- `*#*#0574#*#*` (`*#*#0lri#*#*`): Open LogManager utility which allows you to fully enable ADB and DevTools on Spreadtrum devices.
+- `*#573564#` (`*#jrdlog#`): Open T2M Log (jrdlog), a stripped-down LogManager interface.
+- `*#1314#`: Switch the `auto.send.crash.sms` property, whose purpose is still unknown.
+
 ## Special boot modes
 
 To exit and restart back to the normal mode, remove and re-insert the battery, or type and execute the commands provided for each mode.
@@ -71,6 +99,11 @@ Source code for B2G, the Linux 4.9 kernel and some libraries licensed under GNU 
 - [Nokia 6300 4G (nokia-leo)] on postmarketOS Wiki
 - [Affe Null's Bananian project repository], a Debian port for KaiOS devices
 
+[International Mobile Equipment Identity numbers]: https://en.wikipedia.org/wiki/International_Mobile_Equipment_Identity
+[Mobile Equipment Identifier numbers]: https://en.wikipedia.org/wiki/Mobile_equipment_identifier
+[Call barring]: https://www.communityphone.org/blogs/call-barring
+[Call waiting]: https://en.wikipedia.org/wiki/Call_waiting
+[Luxferre's CrossTweak]: https://gitlab.com/suborg/crosstweak
 [Android SDK Platform Tools package]: https://dl.google.com/android/repository/platform-tools-latest-windows.zip
 [Google's generic Fastboot driver]: https://dl.google.com/android/repository/usb_driver_r13-windows.zip
 [Android/Fastboot entry on Gentoo Linux Wiki]: https://wiki.gentoo.org/wiki/Android/Fastboot
