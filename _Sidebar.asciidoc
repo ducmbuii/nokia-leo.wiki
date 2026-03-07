@@ -1,12 +1,12 @@
 == Device specifications
 Released:: 13 November 2020
 Models:: 
-TA-1286 +
-TA-1287 +
+TA-1286 (EU, APAC) +
+TA-1287 (CN) +
 TA-1291 +
 TA-1294 +
-TA-1307 +
-TA-1324
+TA-1307 (LATAM) +
+TA-1324 (US)
 SoC:: Qualcomm MSM8909 Snapdragon 210 +
 (4 &times; 1.1GHz Cortex-A7)
 RAM:: 512MB LPDDR3
