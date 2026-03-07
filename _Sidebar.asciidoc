@@ -1,7 +1,14 @@
 == Device specifications
 Released:: 13 November 2020
-Models:: TA-1286, TA-1287, TA-1291, TA-1294, TA-1307, TA-1324
-SoC:: Qualcomm MSM8909 Snapdragon 210 (4 &times; 1.1GHz Cortex-A7)
+Models:: 
+TA-1286 +
+TA-1287 +
+TA-1291 +
+TA-1294 +
+TA-1307 +
+TA-1324
+SoC:: Qualcomm MSM8909 Snapdragon 210 +
+(4 &times; 1.1GHz Cortex-A7)
 RAM:: 512MB LPDDR3
 GPU:: Adreno 304
 Storage:: 4GB eMMC 4.5 +
@@ -14,18 +21,18 @@ Network:: 2G GSM, 3G UMTS, 4G LTE Cat4; supports VoLTE and VoWiFi
 * ROW: band 1, 3, 5, 7, 8, 20, 38, 40
 SIM:: Single or Dual SIM (Nano-SIM, dual-standby)
 Screens:: 320 &times; 240 @ 167 PPI +
-2.4-inch QVGA TFT LCD, 16M colors (24-bit)
+2.4-inch TFT LCD, 16M colours (24-bit)
 Bluetooth:: 4.0, A2DP, LE
 Wi-Fi:: 802.11b/g/n, 2.4GHz, Hotspot (up to 8 devices)
-Peripherals:: GPS &amp; GLONASS
+Peripherals:: GPS, GLONASS
 Cameras:: Rear: VGA with fixed focus, LED flash
 Dimensions (HWD):: 131.4 &times; 53 &times; 13.7 (mm) +
 5.17 &times; 2.09 &times; 0.54 (in)
 Weight:: With battery: 104.1g (3.67oz)
 Ports::
-* USB 2.0 microUSB for charging and data transferring
+* USB 2.0 microUSB; supports charging and data transfers
 * 3.5mm headphone jack
-Battery:: Removable Li-Ion 1500mAh (BL-4XL), 5W wired charging
+Battery:: Li-Ion 1500mAh, removable (BL-4XL), 5W wired charging
 KaiOS version:: KaiOS 2.5.4 (CN: KaiOS 2.5.4.1)
 Kernel version:: 4.9
 VoIP in WhatsApp:: Supported (12.00.17.01 onwards)
